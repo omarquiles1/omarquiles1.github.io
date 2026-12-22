@@ -7,8 +7,8 @@
   "site": "https://omarquiles1.github.io",
   "photo": "/assets/img/omar",
   "location": {
-    "es": "Asturias, España",
-    "en": "Asturias, Spain"
+    "es": "Oviedo, Asturias, España",
+    "en": "Oviedo, Asturias, Spain"
   },
   "headline": {
     "es": "Ingeniería industrial y software: simulación de fluidos, hardware e IA aplicada. Investigador en IUTA (Universidad de Oviedo).",
@@ -35,15 +35,15 @@
     ]
   },
   "place": {
-    "es": "Gijón · Asturias",
-    "en": "Gijón · Asturias, Spain"
+    "es": "Oviedo · Asturias",
+    "en": "Oviedo · Asturias, Spain"
   },
   "placeNote": {
     "es": "Becario de investigación en IUTA",
     "en": "Research scholar at IUTA"
   },
   "cv": {
-    "available": false,
+    "available": true,
     "es": "/assets/cv/CV_Omar_Quiles_ES.pdf",
     "en": "/assets/cv/CV_Omar_Quiles_EN.pdf"
   },
@@ -205,8 +205,8 @@
           "en": "Languages"
         },
         "v": {
-          "es": "Español (nativo) · Inglés (grado bilingüe, IB y un año en Ankara)",
-          "en": "Spanish (native) · English (bilingual degree, IB and a year in Ankara)"
+          "es": "Español (nativo) · Inglés B2 (Trinity ISE II, grado bilingüe) · Francés B2 (DELF)",
+          "en": "Spanish (native) · English B2 (Trinity ISE II, bilingual degree) · French B2 (DELF)"
         }
       },
       {
@@ -225,8 +225,8 @@
           "en": "Based in"
         },
         "v": {
-          "es": "Gijón, Asturias · presencial, híbrido o remoto",
-          "en": "Gijón, Asturias, Spain · on-site, hybrid or remote"
+          "es": "Oviedo, Asturias (estudio e investigo en Gijón) · presencial, híbrido o remoto",
+          "en": "Oviedo, Asturias, Spain (I study and research in Gijón) · on-site, hybrid or remote"
         }
       }
     ]

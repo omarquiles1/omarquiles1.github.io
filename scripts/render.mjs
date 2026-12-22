@@ -42,7 +42,7 @@ const UI = {
     contactText: 'Ingeniería, simulación, prototipos o automatización con IA. Escríbeme con el problema y te respondo personalmente.',
     writeMe: 'Escríbeme', copy: 'Copiar correo', copied: 'Copiado', photoAlt: 'Retrato de Omar Quiles García', top: 'Volver arriba',
     made: 'Web estática, sin rastreo ni cookies.', diagram: 'Esquema de doble disco actuador (DMST)',
-    readOn: 'Leer en', cvPage: 'CV imprimible', vcard: 'Guardar contacto', testi: 'Lo que dicen', print: 'Descargar PDF', backHome: 'Volver a la web', sim: 'Simulación en vivo · flujo potencial + vórtice en tu cursor', localTime: 'hora local',
+    readOn: 'Leer en', vcard: 'Guardar contacto', testi: 'Lo que dicen', sim: 'Simulación en vivo · flujo potencial + vórtice en tu cursor', localTime: 'hora local',
     calc: { title: 'Pruébalo: potencia de un aerogenerador de eje vertical', wind: 'Viento', radius: 'Radio del rotor', height: 'Altura de pala', cp: 'Coeficiente de potencia (Cp)', area: 'Área barrida', power: 'Potencia', note: 'P = ½ · ρ · A · v³ · Cp, con ρ = 1,225 kg/m³ y A = 2·R·H. En mi investigación estudio cuánto Cp se pierde por la resistencia de los struts.' },
     brief: { title: 'Prepara tu mensaje en 20 segundos', need: '¿Qué necesitas?', needs: ['Simulación y cálculo', 'Instalaciones', 'Prototipo electrónico', 'Software o IA', 'Otra cosa'], when: 'Plazo', whens: ['Lo antes posible', 'En 1-3 meses', 'Más adelante, explorando'], what: 'Cuéntame el problema en una frase', placeholder: 'Ej.: queremos estimar la producción de una turbina pequeña para una nave industrial', send: 'Preparar correo', subject: 'Proyecto', hello: 'Hola, Omar:' },
     palette: { open: 'Abrir menú rápido', title: 'Menú rápido', search: 'Escribe un comando o una sección…', empty: 'Sin resultados', go: 'Ir a', copy: 'Copiar correo', mail: 'Escribir un correo', theme: 'Cambiar tema', lang: 'Read in English', hint: 'Navega con ↑ ↓ y pulsa Intro' }
@@ -65,7 +65,7 @@ const UI = {
     contactText: 'Engineering, simulation, prototypes or AI automation. Email me the problem and I will reply personally.',
     writeMe: 'Email me', copy: 'Copy email', copied: 'Copied', photoAlt: 'Portrait of Omar Quiles García', top: 'Back to top',
     made: 'Static site, no tracking or cookies.', diagram: 'Double actuator disc scheme (DMST)',
-    readOn: 'Read on', cvPage: 'Printable CV', vcard: 'Save contact', testi: 'What people say', print: 'Download PDF', backHome: 'Back to the site', sim: 'Live simulation · potential flow + a vortex at your cursor', localTime: 'local time',
+    readOn: 'Read on', vcard: 'Save contact', testi: 'What people say', sim: 'Live simulation · potential flow + a vortex at your cursor', localTime: 'local time',
     calc: { title: 'Try it: power of a vertical axis wind turbine', wind: 'Wind', radius: 'Rotor radius', height: 'Blade height', cp: 'Power coefficient (Cp)', area: 'Swept area', power: 'Power', note: 'P = ½ · ρ · A · v³ · Cp, with ρ = 1.225 kg/m³ and A = 2·R·H. In my research I study how much Cp is lost to strut drag.' },
     brief: { title: 'Draft your message in 20 seconds', need: 'What do you need?', needs: ['Simulation and calculation', 'Building services', 'Electronics prototype', 'Software or AI', 'Something else'], when: 'Timeline', whens: ['As soon as possible', 'In 1-3 months', 'Later, exploring'], what: 'Describe the problem in one sentence', placeholder: 'e.g. we want to estimate the output of a small turbine for an industrial building', send: 'Draft email', subject: 'Project', hello: 'Hi Omar,' },
     palette: { open: 'Open quick menu', title: 'Quick menu', search: 'Type a command or a section…', empty: 'No results', go: 'Go to', copy: 'Copy email', mail: 'Write an email', theme: 'Toggle theme', lang: 'Leer en español', hint: 'Use ↑ ↓ and press Enter' }
@@ -253,8 +253,8 @@ function home(L) {
   const alt = L === 'es' ? '/en/' : '/';
   const r = proj.research;
   const cv = profile.cv.available
-    ? a(profile.cv[L], `${ICON.download}${u.ctaCv}`, 'btn btn-ghost')
-    : a(`${base}cv/`, `${ICON.download}${u.cvPage}`, 'btn btn-ghost');
+    ? a(profile.cv[L], `${ICON.download}${u.ctaCv}`, 'btn btn-ghost', ' download')
+    : '';
   const eduId = L === 'es' ? 'formacion' : 'education';
   const projAnchor = (pid) => `${L === 'es' ? 'proyecto' : 'project'}-${pid}`;
   const tag = (t) => esc(typeof t === 'string' ? t : t[L]);
@@ -395,7 +395,7 @@ ${topbar(L, base, alt)}
       <div class="glance-head">
         <h2 id="glance-t" class="kicker">${esc(profile.glance.title[L])}</h2>
         <div class="glance-actions">
-          ${a(`${base}cv/`, `${ICON.download}${u.cvPage}`, 'link-arrow')}
+          ${profile.cv.available ? a(profile.cv[L], `${ICON.download}${u.ctaCv} (PDF)`, 'link-arrow', ' download') : ''}
           ${a('/omar-quiles.vcf', `${ICON.brief}${u.vcard}`, 'link-arrow', ' download')}
         </div>
       </div>
@@ -520,6 +520,7 @@ ${topbar(L, base, alt)}
   <input type="search" placeholder="${u.palette.search}" aria-label="${u.palette.search}" autocomplete="off" spellcheck="false">
   <ul role="listbox">
     ${[[u.sec.services, `#${id.services}`], [u.sec.work, `#${id.work}`], [u.sec.lab, `#${id.lab}`], [u.sec.career, `#${id.exp}`], [u.sec.press, `#${id.press}`], [u.sec.stack, `#${id.stack}`], [u.sec.contact, `#${id.contact}`]].map(([t, h]) => `<li role="option" data-href="${h}"><span>${u.palette.go}</span>${esc(t)}</li>`).join('')}
+    ${profile.cv.available ? `<li role="option" data-href="${profile.cv[L]}"><span>PDF</span>${u.ctaCv}</li>` : ''}
     <li role="option" data-act="copy"><span>⌘</span>${u.palette.copy}</li>
     <li role="option" data-href="mailto:${esc(profile.email)}"><span>@</span>${u.palette.mail}</li>
     <li role="option" data-href="${esc(profile.linkedin)}"><span>↗</span>LinkedIn</li>
@@ -535,48 +536,6 @@ ${topbar(L, base, alt)}
 }
 
 
-function cvPage(L) {
-  const u = UI[L];
-  const base = L === 'es' ? '/' : '/en/';
-  const path = `${base}cv/`, alt = `${L === 'es' ? '/en/' : '/'}cv/`;
-  const T = L === 'es'
-    ? { title: 'CV', summary: 'Perfil', exp: 'Experiencia', edu: 'Formación', work: 'Proyectos', tools: 'Herramientas', press: 'Reconocimientos' }
-    : { title: 'CV', summary: 'Profile', exp: 'Experience', edu: 'Education', work: 'Projects', tools: 'Tools', press: 'Recognition' };
-  const handle = (url) => decodeURIComponent(url.replace(/\/$/, '').split('/').pop());
-  return `${head(L, { title: `${profile.name} · CV`, description: profile.metaDescription[L], path, alt, ogImage: `/assets/og/og-${L}.png` })}
-<body class="cv-body">
-<div class="cv-bar"><a href="${base}">← ${u.backHome}</a><button type="button" class="btn btn-primary btn-sm cv-print" onclick="window.print()">${ICON.download}${u.print}</button></div>
-<main class="cv" id="main">
-  <header class="cv-head">
-    <div>
-      <h1>${esc(profile.name)}</h1>
-      <p class="cv-role">${esc(profile.headline[L])}</p>
-    </div>
-    <ul class="cv-contact" role="list">
-      <li>${a(`mailto:${profile.email}`, esc(profile.email))}</li>
-      <li>${a(profile.site, profile.site.replace('https://', ''))}</li>
-      <li>${a(profile.linkedin, 'linkedin.com/in/' + esc(handle(profile.linkedin)))}</li>
-      <li>${esc(profile.place[L])}</li>
-    </ul>
-  </header>
-  <section><h2>${T.summary}</h2><p>${esc(profile.heroLead[L])}</p></section>
-  <section><h2>${T.exp}</h2>${exp.experience.map((e) => `
-    <div class="cv-item"><p class="cv-when">${esc(e.when[L])}</p><div><h3>${esc(e.title[L])}</h3><p class="cv-org">${esc(e.org)} · ${esc(e.where[L])}</p><ul>${e.points[L].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}
-  </section>
-  <section><h2>${T.work}</h2>
-    <div class="cv-item"><p class="cv-when">${esc(proj.research.year)}</p><div><h3>${esc(proj.research.title[L])}</h3><p>${esc(proj.research.summary[L])}</p></div></div>
-    ${proj.projects.map((p) => `<div class="cv-item"><p class="cv-when">${esc(p.year || '')}</p><div><h3>${esc(p.title[L])}${p.badge ? ` <small>· ${esc(p.badge[L])}</small>` : ''}</h3><p>${esc(p.text[L])}</p></div></div>`).join('')}
-  </section>
-  <section><h2>${T.edu}</h2>${exp.education.map((e) => `
-    <div class="cv-item"><p class="cv-when">${esc(e.when[L] || '')}</p><div><h3>${esc(e.title[L])}</h3><p class="cv-org">${esc(e.org[L])}${e.note[L] ? ` · ${esc(e.note[L])}` : ''}</p></div></div>`).join('')}
-  </section>
-  <section><h2>${T.press}</h2><ul>${press.items.map((p) => `<li><strong>${esc(p.title[L])}</strong> · ${esc(p.kind[L])}, ${esc(p.date.slice(0, 7))}</li>`).join('')}</ul></section>
-  <section><h2>${T.tools}</h2><dl class="cv-tools">${stack.groups.map((g) => `<div><dt>${esc(g.title[L])}</dt><dd>${g.items.map((it) => esc(L === 'en' ? stack.en_overrides[it] || it : it)).join(' · ')}</dd></div>`).join('')}</dl></section>
-</main>
-</body>
-</html>
-`;
-}
 
 const out = (rel, html) => {
   const f = join(ROOT, rel);
@@ -586,15 +545,13 @@ const out = (rel, html) => {
 };
 out('index.html', home('es'));
 out('en/index.html', home('en'));
-out('cv/index.html', cvPage('es'));
-out('en/cv/index.html', cvPage('en'));
 const [given, ...family] = profile.name.split(' ');
 out('omar-quiles.vcf', ['BEGIN:VCARD', 'VERSION:3.0', `N:${family.join(' ')};${given};;;`, `FN:${profile.name}`,
   'TITLE:Research Scholar · IUTA (Universidad de Oviedo)', `EMAIL;TYPE=INTERNET:${profile.email}`, `URL:${SITE}/`,
-  `X-SOCIALPROFILE;TYPE=linkedin:${profile.linkedin}`, 'ADR;TYPE=WORK:;;;Gijón;Asturias;;España', 'END:VCARD', ''].join('\r\n'));
+  `X-SOCIALPROFILE;TYPE=linkedin:${profile.linkedin}`, 'ADR;TYPE=HOME:;;;Oviedo;Asturias;;España', 'END:VCARD', ''].join('\r\n'));
 
 const REV = new Date().toISOString().slice(0, 10);
-const urls = ['/', '/en/', '/cv/', '/en/cv/'];
+const urls = ['/', '/en/'];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${REV}</lastmod>
