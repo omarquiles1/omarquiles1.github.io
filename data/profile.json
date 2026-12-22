@@ -162,5 +162,111 @@
       },
       "tools": "Python · JavaScript · SQL · Claude Code / MCP"
     }
-  ]
+  ],
+  "glance": {
+    "title": {
+      "es": "En 30 segundos",
+      "en": "In 30 seconds"
+    },
+    "rows": [
+      {
+        "k": {
+          "es": "Ahora",
+          "en": "Now"
+        },
+        "v": {
+          "es": "Research Scholar en IUTA – FERES, Universidad de Oviedo (desde sept. 2026)",
+          "en": "Research Scholar at IUTA – FERES, University of Oviedo (since Sep 2026)"
+        }
+      },
+      {
+        "k": {
+          "es": "Antes",
+          "en": "Before"
+        },
+        "v": {
+          "es": "Runitek Ingenieros (oficina técnica) · Grupo DAORJE en ArcelorMittal (planta)",
+          "en": "Runitek Ingenieros (engineering office) · Grupo DAORJE at ArcelorMittal (plant)"
+        }
+      },
+      {
+        "k": {
+          "es": "Formación",
+          "en": "Education"
+        },
+        "v": {
+          "es": "Grado Bilingüe en Ingeniería en Tecnologías Industriales, Universidad de Oviedo · Erasmus+ en Gazi University",
+          "en": "Bilingual Degree in Industrial Technologies Engineering, University of Oviedo · Erasmus+ at Gazi University"
+        }
+      },
+      {
+        "k": {
+          "es": "Idiomas",
+          "en": "Languages"
+        },
+        "v": {
+          "es": "Español (nativo) · Inglés (grado bilingüe, IB y un año en Ankara)",
+          "en": "Spanish (native) · English (bilingual degree, IB and a year in Ankara)"
+        }
+      },
+      {
+        "k": {
+          "es": "Busco",
+          "en": "Looking for"
+        },
+        "v": {
+          "es": "Proyectos, colaboraciones y puestos en ingeniería, energía o software industrial",
+          "en": "Projects, collaborations and roles in engineering, energy or industrial software"
+        }
+      },
+      {
+        "k": {
+          "es": "Base",
+          "en": "Based in"
+        },
+        "v": {
+          "es": "Gijón, Asturias · presencial, híbrido o remoto",
+          "en": "Gijón, Asturias, Spain · on-site, hybrid or remote"
+        }
+      }
+    ]
+  },
+  "principles": {
+    "title": {
+      "es": "Cómo trabajo",
+      "en": "How I work"
+    },
+    "items": [
+      {
+        "t": {
+          "es": "Primero el problema",
+          "en": "Problem first"
+        },
+        "d": {
+          "es": "Entiendo qué hay que resolver y para quién antes de elegir herramienta.",
+          "en": "I understand what needs solving, and for whom, before choosing a tool."
+        }
+      },
+      {
+        "t": {
+          "es": "Números defendibles",
+          "en": "Numbers you can defend"
+        },
+        "d": {
+          "es": "Cada resultado con sus hipótesis, su modelo y su margen de error a la vista.",
+          "en": "Every result comes with its assumptions, model and error margin in plain sight."
+        }
+      },
+      {
+        "t": {
+          "es": "Prototipo pronto",
+          "en": "Prototype early"
+        },
+        "d": {
+          "es": "Algo que funcione en días, no en meses, y mejorarlo con datos reales.",
+          "en": "Something working in days, not months, then improved with real data."
+        }
+      }
+    ]
+  }
 }

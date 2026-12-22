@@ -12,6 +12,7 @@ const exp = load('experience.json');
 const proj = load('projects.json');
 const press = load('press.json');
 const stack = load('stack.json');
+const testi = load('testimonials.json');
 
 const SITE = profile.site;
 const YEAR = new Date().getFullYear();
@@ -41,7 +42,7 @@ const UI = {
     contactText: 'Ingeniería, simulación, prototipos o automatización con IA. Escríbeme con el problema y te respondo personalmente.',
     writeMe: 'Escríbeme', copy: 'Copiar correo', copied: 'Copiado', photoAlt: 'Retrato de Omar Quiles García', top: 'Volver arriba',
     made: 'Web estática, sin rastreo ni cookies.', diagram: 'Esquema de doble disco actuador (DMST)',
-    readOn: 'Leer en', sim: 'Simulación en vivo · flujo potencial + vórtice en tu cursor', localTime: 'hora local',
+    readOn: 'Leer en', cvPage: 'CV imprimible', vcard: 'Guardar contacto', testi: 'Lo que dicen', print: 'Descargar PDF', backHome: 'Volver a la web', sim: 'Simulación en vivo · flujo potencial + vórtice en tu cursor', localTime: 'hora local',
     calc: { title: 'Pruébalo: potencia de un aerogenerador de eje vertical', wind: 'Viento', radius: 'Radio del rotor', height: 'Altura de pala', cp: 'Coeficiente de potencia (Cp)', area: 'Área barrida', power: 'Potencia', note: 'P = ½ · ρ · A · v³ · Cp, con ρ = 1,225 kg/m³ y A = 2·R·H. En mi investigación estudio cuánto Cp se pierde por la resistencia de los struts.' },
     brief: { title: 'Prepara tu mensaje en 20 segundos', need: '¿Qué necesitas?', needs: ['Simulación y cálculo', 'Instalaciones', 'Prototipo electrónico', 'Software o IA', 'Otra cosa'], when: 'Plazo', whens: ['Lo antes posible', 'En 1-3 meses', 'Más adelante, explorando'], what: 'Cuéntame el problema en una frase', placeholder: 'Ej.: queremos estimar la producción de una turbina pequeña para una nave industrial', send: 'Preparar correo', subject: 'Proyecto', hello: 'Hola, Omar:' },
     palette: { open: 'Abrir menú rápido', title: 'Menú rápido', search: 'Escribe un comando o una sección…', empty: 'Sin resultados', go: 'Ir a', copy: 'Copiar correo', mail: 'Escribir un correo', theme: 'Cambiar tema', lang: 'Read in English', hint: 'Navega con ↑ ↓ y pulsa Intro' }
@@ -64,7 +65,7 @@ const UI = {
     contactText: 'Engineering, simulation, prototypes or AI automation. Email me the problem and I will reply personally.',
     writeMe: 'Email me', copy: 'Copy email', copied: 'Copied', photoAlt: 'Portrait of Omar Quiles García', top: 'Back to top',
     made: 'Static site, no tracking or cookies.', diagram: 'Double actuator disc scheme (DMST)',
-    readOn: 'Read on', sim: 'Live simulation · potential flow + a vortex at your cursor', localTime: 'local time',
+    readOn: 'Read on', cvPage: 'Printable CV', vcard: 'Save contact', testi: 'What people say', print: 'Download PDF', backHome: 'Back to the site', sim: 'Live simulation · potential flow + a vortex at your cursor', localTime: 'local time',
     calc: { title: 'Try it: power of a vertical axis wind turbine', wind: 'Wind', radius: 'Rotor radius', height: 'Blade height', cp: 'Power coefficient (Cp)', area: 'Swept area', power: 'Power', note: 'P = ½ · ρ · A · v³ · Cp, with ρ = 1.225 kg/m³ and A = 2·R·H. In my research I study how much Cp is lost to strut drag.' },
     brief: { title: 'Draft your message in 20 seconds', need: 'What do you need?', needs: ['Simulation and calculation', 'Building services', 'Electronics prototype', 'Software or AI', 'Something else'], when: 'Timeline', whens: ['As soon as possible', 'In 1-3 months', 'Later, exploring'], what: 'Describe the problem in one sentence', placeholder: 'e.g. we want to estimate the output of a small turbine for an industrial building', send: 'Draft email', subject: 'Project', hello: 'Hi Omar,' },
     palette: { open: 'Open quick menu', title: 'Quick menu', search: 'Type a command or a section…', empty: 'No results', go: 'Go to', copy: 'Copy email', mail: 'Write an email', theme: 'Toggle theme', lang: 'Leer en español', hint: 'Use ↑ ↓ and press Enter' }
@@ -253,7 +254,7 @@ function home(L) {
   const r = proj.research;
   const cv = profile.cv.available
     ? a(profile.cv[L], `${ICON.download}${u.ctaCv}`, 'btn btn-ghost')
-    : '<!-- TODO: CV oculto hasta que existan assets/cv/CV_Omar_Quiles_ES.pdf y _EN.pdf (profile.json → cv.available) -->';
+    : a(`${base}cv/`, `${ICON.download}${u.cvPage}`, 'btn btn-ghost');
   const eduId = L === 'es' ? 'formacion' : 'education';
   const projAnchor = (pid) => `${L === 'es' ? 'proyecto' : 'project'}-${pid}`;
   const tag = (t) => esc(typeof t === 'string' ? t : t[L]);
@@ -389,12 +390,29 @@ ${topbar(L, base, alt)}
     </ul>
   </div>
 
+  <section class="glance-sec" aria-labelledby="glance-t">
+    <div class="wrap glance">
+      <div class="glance-head">
+        <h2 id="glance-t" class="kicker">${esc(profile.glance.title[L])}</h2>
+        <div class="glance-actions">
+          ${a(`${base}cv/`, `${ICON.download}${u.cvPage}`, 'link-arrow')}
+          ${a('/omar-quiles.vcf', `${ICON.brief}${u.vcard}`, 'link-arrow', ' download')}
+        </div>
+      </div>
+      <dl class="glance-list">${profile.glance.rows.map((r) => `<div><dt>${esc(r.k[L])}</dt><dd>${esc(r.v[L])}</dd></div>`).join('')}</dl>
+    </div>
+  </section>
+
   <section id="${id.services}" class="sec" aria-labelledby="${id.services}-t">
     <div class="wrap">
       ${secHead(1, u.sec.services, id.services, u.lead.services)}
       <ol class="services" role="list">
         ${profile.services.map((s, i) => `<li><span class="svc-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.title[L])}</h3><p>${esc(s.text[L])}</p><p class="tools-line">${esc(s.tools)}</p></li>`).join('')}
       </ol>
+      <div class="principles">
+        <h3 class="col-title">${esc(profile.principles.title[L])}</h3>
+        <ol role="list">${profile.principles.items.map((x) => `<li><strong>${esc(x.t[L])}</strong><span>${esc(x.d[L])}</span></li>`).join('')}</ol>
+      </div>
     </div>
   </section>
 
@@ -405,6 +423,13 @@ ${topbar(L, base, alt)}
       </ol>
     </div>
   </section>
+
+  ${testi.items.length ? `<section class="sec testi-sec" aria-labelledby="testi-t">
+    <div class="wrap">
+      <h2 id="testi-t" class="kicker">${u.testi}</h2>
+      <ul class="testi" role="list">${testi.items.map((t) => `<li><blockquote><p>“${esc(t.quote[L])}”</p></blockquote><p class="testi-who">${t.href ? a(t.href, esc(t.name)) : esc(t.name)}<span>${esc(t.role[L])}</span></p></li>`).join('')}</ul>
+    </div>
+  </section>` : '<!-- Recomendaciones: añade items en data/testimonials.json y la sección aparece aquí -->'}
 
   <section id="${id.lab}" class="sec" aria-labelledby="${id.lab}-t">
     <div class="wrap split">
@@ -509,6 +534,50 @@ ${topbar(L, base, alt)}
 `;
 }
 
+
+function cvPage(L) {
+  const u = UI[L];
+  const base = L === 'es' ? '/' : '/en/';
+  const path = `${base}cv/`, alt = `${L === 'es' ? '/en/' : '/'}cv/`;
+  const T = L === 'es'
+    ? { title: 'CV', summary: 'Perfil', exp: 'Experiencia', edu: 'Formación', work: 'Proyectos', tools: 'Herramientas', press: 'Reconocimientos' }
+    : { title: 'CV', summary: 'Profile', exp: 'Experience', edu: 'Education', work: 'Projects', tools: 'Tools', press: 'Recognition' };
+  const handle = (url) => decodeURIComponent(url.replace(/\/$/, '').split('/').pop());
+  return `${head(L, { title: `${profile.name} · CV`, description: profile.metaDescription[L], path, alt, ogImage: `/assets/og/og-${L}.png` })}
+<body class="cv-body">
+<div class="cv-bar"><a href="${base}">← ${u.backHome}</a><button type="button" class="btn btn-primary btn-sm cv-print" onclick="window.print()">${ICON.download}${u.print}</button></div>
+<main class="cv" id="main">
+  <header class="cv-head">
+    <div>
+      <h1>${esc(profile.name)}</h1>
+      <p class="cv-role">${esc(profile.headline[L])}</p>
+    </div>
+    <ul class="cv-contact" role="list">
+      <li>${a(`mailto:${profile.email}`, esc(profile.email))}</li>
+      <li>${a(profile.site, profile.site.replace('https://', ''))}</li>
+      <li>${a(profile.linkedin, 'linkedin.com/in/' + esc(handle(profile.linkedin)))}</li>
+      <li>${esc(profile.place[L])}</li>
+    </ul>
+  </header>
+  <section><h2>${T.summary}</h2><p>${esc(profile.heroLead[L])}</p></section>
+  <section><h2>${T.exp}</h2>${exp.experience.map((e) => `
+    <div class="cv-item"><p class="cv-when">${esc(e.when[L])}</p><div><h3>${esc(e.title[L])}</h3><p class="cv-org">${esc(e.org)} · ${esc(e.where[L])}</p><ul>${e.points[L].map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('')}
+  </section>
+  <section><h2>${T.work}</h2>
+    <div class="cv-item"><p class="cv-when">${esc(proj.research.year)}</p><div><h3>${esc(proj.research.title[L])}</h3><p>${esc(proj.research.summary[L])}</p></div></div>
+    ${proj.projects.map((p) => `<div class="cv-item"><p class="cv-when">${esc(p.year || '')}</p><div><h3>${esc(p.title[L])}${p.badge ? ` <small>· ${esc(p.badge[L])}</small>` : ''}</h3><p>${esc(p.text[L])}</p></div></div>`).join('')}
+  </section>
+  <section><h2>${T.edu}</h2>${exp.education.map((e) => `
+    <div class="cv-item"><p class="cv-when">${esc(e.when[L] || '')}</p><div><h3>${esc(e.title[L])}</h3><p class="cv-org">${esc(e.org[L])}${e.note[L] ? ` · ${esc(e.note[L])}` : ''}</p></div></div>`).join('')}
+  </section>
+  <section><h2>${T.press}</h2><ul>${press.items.map((p) => `<li><strong>${esc(p.title[L])}</strong> · ${esc(p.kind[L])}, ${esc(p.date.slice(0, 7))}</li>`).join('')}</ul></section>
+  <section><h2>${T.tools}</h2><dl class="cv-tools">${stack.groups.map((g) => `<div><dt>${esc(g.title[L])}</dt><dd>${g.items.map((it) => esc(L === 'en' ? stack.en_overrides[it] || it : it)).join(' · ')}</dd></div>`).join('')}</dl></section>
+</main>
+</body>
+</html>
+`;
+}
+
 const out = (rel, html) => {
   const f = join(ROOT, rel);
   mkdirSync(dirname(f), { recursive: true });
@@ -517,14 +586,20 @@ const out = (rel, html) => {
 };
 out('index.html', home('es'));
 out('en/index.html', home('en'));
+out('cv/index.html', cvPage('es'));
+out('en/cv/index.html', cvPage('en'));
+const [given, ...family] = profile.name.split(' ');
+out('omar-quiles.vcf', ['BEGIN:VCARD', 'VERSION:3.0', `N:${family.join(' ')};${given};;;`, `FN:${profile.name}`,
+  'TITLE:Research Scholar · IUTA (Universidad de Oviedo)', `EMAIL;TYPE=INTERNET:${profile.email}`, `URL:${SITE}/`,
+  `X-SOCIALPROFILE;TYPE=linkedin:${profile.linkedin}`, 'ADR;TYPE=WORK:;;;Gijón;Asturias;;España', 'END:VCARD', ''].join('\r\n'));
 
 const REV = new Date().toISOString().slice(0, 10);
-const urls = ['/', '/en/'];
+const urls = ['/', '/en/', '/cv/', '/en/cv/'];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${REV}</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="${SITE}${u.replace(/^\/en\//, '/')}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${u.startsWith('/en/') ? u : '/en' + u}"/>
   </url>`).join('\n')}
 </urlset>
 `);

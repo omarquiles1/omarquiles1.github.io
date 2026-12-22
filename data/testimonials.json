@@ -1,0 +1,16 @@
+{
+  "_comment": "Recomendaciones reales (con permiso de quien las da). La sección solo aparece si hay al menos una.",
+  "items": [],
+  "_example": {
+    "quote": {
+      "es": "…",
+      "en": "…"
+    },
+    "name": "Nombre Apellido",
+    "role": {
+      "es": "Cargo · Empresa",
+      "en": "Role · Company"
+    },
+    "href": "https://www.linkedin.com/in/..."
+  }
+}

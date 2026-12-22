@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=213ee42fac">
+<link rel="stylesheet" href="/assets/css/site.css?v=caab446e96">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Omar Quiles García">
 <meta property="og:title" content="Omar Quiles García · Industrial engineering, simulation and software">
@@ -67,7 +67,7 @@
         <div class="cta">
           <a href="/en/#contact" class="btn btn-primary">Tell me about your project<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
           <a href="/en/#work" class="btn btn-ghost">See work</a>
-          <!-- TODO: CV oculto hasta que existan assets/cv/CV_Omar_Quiles_ES.pdf y _EN.pdf (profile.json → cv.available) -->
+          <a href="/en/cv/" class="btn btn-ghost"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Printable CV</a>
         </div>
       </div>
       <figure class="portrait">
@@ -104,6 +104,19 @@
     </ul>
   </div>
 
+  <section class="glance-sec" aria-labelledby="glance-t">
+    <div class="wrap glance">
+      <div class="glance-head">
+        <h2 id="glance-t" class="kicker">In 30 seconds</h2>
+        <div class="glance-actions">
+          <a href="/en/cv/" class="link-arrow"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></svg>Printable CV</a>
+          <a href="/omar-quiles.vcf" class="link-arrow" download><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Save contact</a>
+        </div>
+      </div>
+      <dl class="glance-list"><div><dt>Now</dt><dd>Research Scholar at IUTA – FERES, University of Oviedo (since Sep 2026)</dd></div><div><dt>Before</dt><dd>Runitek Ingenieros (engineering office) · Grupo DAORJE at ArcelorMittal (plant)</dd></div><div><dt>Education</dt><dd>Bilingual Degree in Industrial Technologies Engineering, University of Oviedo · Erasmus+ at Gazi University</dd></div><div><dt>Languages</dt><dd>Spanish (native) · English (bilingual degree, IB and a year in Ankara)</dd></div><div><dt>Looking for</dt><dd>Projects, collaborations and roles in engineering, energy or industrial software</dd></div><div><dt>Based in</dt><dd>Gijón, Asturias, Spain · on-site, hybrid or remote</dd></div></dl>
+    </div>
+  </section>
+
   <section id="services" class="sec" aria-labelledby="services-t">
     <div class="wrap">
       
@@ -115,6 +128,10 @@
       <ol class="services" role="list">
         <li><span class="svc-n">01</span><h3>Fluid and energy simulation</h3><p>Aerodynamic models, polars and performance studies for renewable-energy equipment. From the model to a report you can defend.</p><p class="tools-line">MATLAB · Python · XFOIL</p></li><li><span class="svc-n">02</span><h3>Building-services calculation</h3><p>Fire protection, water supply and drainage: calculations, drawings and first budget items for construction projects.</p><p class="tools-line">AutoCAD · Presto · Navisworks</p></li><li><span class="svc-n">03</span><h3>Electronics prototyping and control</h3><p>Power electronics and embedded control, from simulation to an assembled board measured on the oscilloscope.</p><p class="tools-line">STM32 · ESP32 · PLECS · PLC</p></li><li><span class="svc-n">04</span><h3>Software, data and AI automation</h3><p>Custom tools, digital twins and AI agents that take repetitive work off engineering teams.</p><p class="tools-line">Python · JavaScript · SQL · Claude Code / MCP</p></li>
       </ol>
+      <div class="principles">
+        <h3 class="col-title">How I work</h3>
+        <ol role="list"><li><strong>Problem first</strong><span>I understand what needs solving, and for whom, before choosing a tool.</span></li><li><strong>Numbers you can defend</strong><span>Every result comes with its assumptions, model and error margin in plain sight.</span></li><li><strong>Prototype early</strong><span>Something working in days, not months, then improved with real data.</span></li></ol>
+      </div>
     </div>
   </section>
 
@@ -232,6 +249,8 @@
       </ol>
     </div>
   </section>
+
+  <!-- Recomendaciones: añade items en data/testimonials.json y la sección aparece aquí -->
 
   <section id="rnd" class="sec" aria-labelledby="rnd-t">
     <div class="wrap split">
