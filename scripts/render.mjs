@@ -40,7 +40,11 @@ const UI = {
     contactKicker: '¿Tienes un proyecto?', contactTitle: 'Cuéntame qué quieres construir.',
     contactText: 'Ingeniería, simulación, prototipos o automatización con IA. Escríbeme con el problema y te respondo personalmente.',
     writeMe: 'Escríbeme', copy: 'Copiar correo', copied: 'Copiado', photoAlt: 'Retrato de Omar Quiles García', top: 'Volver arriba',
-    made: 'Web estática, sin rastreo ni cookies.', diagram: 'Esquema de doble disco actuador (DMST)'
+    made: 'Web estática, sin rastreo ni cookies.', diagram: 'Esquema de doble disco actuador (DMST)',
+    readOn: 'Leer en', sim: 'Simulación en vivo · flujo potencial + vórtice en tu cursor', localTime: 'hora local',
+    calc: { title: 'Pruébalo: potencia de un aerogenerador de eje vertical', wind: 'Viento', radius: 'Radio del rotor', height: 'Altura de pala', cp: 'Coeficiente de potencia (Cp)', area: 'Área barrida', power: 'Potencia', note: 'P = ½ · ρ · A · v³ · Cp, con ρ = 1,225 kg/m³ y A = 2·R·H. En mi investigación estudio cuánto Cp se pierde por la resistencia de los struts.' },
+    brief: { title: 'Prepara tu mensaje en 20 segundos', need: '¿Qué necesitas?', needs: ['Simulación y cálculo', 'Instalaciones', 'Prototipo electrónico', 'Software o IA', 'Otra cosa'], when: 'Plazo', whens: ['Lo antes posible', 'En 1-3 meses', 'Más adelante, explorando'], what: 'Cuéntame el problema en una frase', placeholder: 'Ej.: queremos estimar la producción de una turbina pequeña para una nave industrial', send: 'Preparar correo', subject: 'Proyecto', hello: 'Hola, Omar:' },
+    palette: { open: 'Abrir menú rápido', title: 'Menú rápido', search: 'Escribe un comando o una sección…', empty: 'Sin resultados', go: 'Ir a', copy: 'Copiar correo', mail: 'Escribir un correo', theme: 'Cambiar tema', lang: 'Read in English', hint: 'Navega con ↑ ↓ y pulsa Intro' }
   },
   en: {
     nav: [['services', 'Services'], ['work', 'Work'], ['career', 'Career'], ['contact', 'Contact']],
@@ -59,7 +63,11 @@ const UI = {
     contactKicker: 'Have a project?', contactTitle: 'Tell me what you want to build.',
     contactText: 'Engineering, simulation, prototypes or AI automation. Email me the problem and I will reply personally.',
     writeMe: 'Email me', copy: 'Copy email', copied: 'Copied', photoAlt: 'Portrait of Omar Quiles García', top: 'Back to top',
-    made: 'Static site, no tracking or cookies.', diagram: 'Double actuator disc scheme (DMST)'
+    made: 'Static site, no tracking or cookies.', diagram: 'Double actuator disc scheme (DMST)',
+    readOn: 'Read on', sim: 'Live simulation · potential flow + a vortex at your cursor', localTime: 'local time',
+    calc: { title: 'Try it: power of a vertical axis wind turbine', wind: 'Wind', radius: 'Rotor radius', height: 'Blade height', cp: 'Power coefficient (Cp)', area: 'Swept area', power: 'Power', note: 'P = ½ · ρ · A · v³ · Cp, with ρ = 1.225 kg/m³ and A = 2·R·H. In my research I study how much Cp is lost to strut drag.' },
+    brief: { title: 'Draft your message in 20 seconds', need: 'What do you need?', needs: ['Simulation and calculation', 'Building services', 'Electronics prototype', 'Software or AI', 'Something else'], when: 'Timeline', whens: ['As soon as possible', 'In 1-3 months', 'Later, exploring'], what: 'Describe the problem in one sentence', placeholder: 'e.g. we want to estimate the output of a small turbine for an industrial building', send: 'Draft email', subject: 'Project', hello: 'Hi Omar,' },
+    palette: { open: 'Open quick menu', title: 'Quick menu', search: 'Type a command or a section…', empty: 'No results', go: 'Go to', copy: 'Copy email', mail: 'Write an email', theme: 'Toggle theme', lang: 'Leer en español', hint: 'Use ↑ ↓ and press Enter' }
   }
 };
 const IDS = {
@@ -231,6 +239,7 @@ function topbar(L, base, alt) {
           ? `<li><span aria-current="true" lang="${code}">${code.toUpperCase()}<span class="sr"> · ${name}</span></span></li>`
           : `<li><a href="${href}" hreflang="${code}" lang="${code}">${code.toUpperCase()}<span class="sr"> · ${name}</span></a></li>`).join('')}
       </ul>
+      <button class="kbd-btn" type="button" aria-label="${u.palette.open}" aria-keyshortcuts="Control+K Meta+K" hidden><kbd>⌘K</kbd></button>
       <button class="icon-btn theme-btn" type="button" aria-label="${u.theme}">${ICON.theme}</button>
     </div>
   </div>
@@ -277,6 +286,20 @@ function home(L) {
           ${tools(r.tools)}
           <p class="case-status"><span class="dot" aria-hidden="true"></span>${u.ongoing}</p>
         </div>
+        <form class="calc" hidden aria-labelledby="calc-t-${L}">
+          <h4 id="calc-t-${L}">${u.calc.title}</h4>
+          <div class="calc-grid">
+            <label>${u.calc.wind}<input type="range" name="v" min="2" max="15" step="0.5" value="7"><output data-unit="m/s"></output></label>
+            <label>${u.calc.radius}<input type="range" name="r" min="0.3" max="3" step="0.1" value="1"><output data-unit="m"></output></label>
+            <label>${u.calc.height}<input type="range" name="h" min="0.5" max="6" step="0.1" value="2"><output data-unit="m"></output></label>
+            <label>${u.calc.cp}<input type="range" name="cp" min="0.10" max="0.45" step="0.01" value="0.30"><output></output></label>
+          </div>
+          <div class="calc-out">
+            <p><span>${u.calc.area}</span><strong class="calc-a">–</strong></p>
+            <p><span>${u.calc.power}</span><strong class="calc-p">–</strong></p>
+          </div>
+          <p class="calc-note">${u.calc.note}</p>
+        </form>
       </li>`;
 
   const card = (p, i) => `
@@ -345,11 +368,12 @@ ${topbar(L, base, alt)}
         </div>
         <figcaption>
           <span><strong>${esc(profile.name)}</strong></span>
-          <span>${ICON.pin}${esc(profile.place[L])}</span>
+          <span>${ICON.pin}${esc(profile.place[L])}<span class="clock" data-label="${u.localTime}" hidden></span></span>
         </figcaption>
       </figure>
     </div>
-    <p class="formula" aria-hidden="true">ψ = U<sub>∞</sub>·y·(1 − R²/r²)</p>
+    <canvas class="sim" aria-hidden="true"></canvas>
+    <p class="formula" aria-hidden="true"><span class="sim-label" hidden>${u.sim} · </span>ψ = U<sub>∞</sub>·y·(1 − R²/r²)</p>
   </section>
 
   <section class="proof" aria-label="${esc(profile.proofLabel[L])}">
@@ -416,6 +440,7 @@ ${topbar(L, base, alt)}
           <p class="row-when">${esc(p.kind[L])} · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>
           <h3>${p.href ? a(p.href, `${esc(p.title[L])}${ICON.ext}`, 'link-arrow') : esc(p.title[L])}</h3>
           <p>${esc(p.text[L])}</p>
+          ${p.links?.length ? `<p class="press-links">${u.readOn} ${p.links.map((l) => a(l.href, `${esc(l.label)}${ICON.ext}`, 'link-arrow')).join(' ')}</p>` : ''}
         </li>`).join('')}
       </ul>
     </div>
@@ -441,6 +466,17 @@ ${topbar(L, base, alt)}
         ${a(profile.linkedin, `${ICON.linkedin}LinkedIn`, 'btn btn-ghost btn-lg')}
       </div>
       <p class="contact-mail">${esc(profile.email)}</p>
+      <form class="brief" hidden data-mail="${esc(profile.email)}" data-subject="${u.brief.subject}" data-hello="${u.brief.hello}" data-when="${u.brief.when}">
+        <h3>${u.brief.title}</h3>
+        <fieldset><legend>${u.brief.need}</legend>
+          <div class="brief-chips">${u.brief.needs.map((n) => `<label><input type="checkbox" name="need" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('')}</div>
+        </fieldset>
+        <fieldset><legend>${u.brief.when}</legend>
+          <div class="brief-chips">${u.brief.whens.map((n, i) => `<label><input type="radio" name="when" value="${esc(n)}"${i === 1 ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div>
+        </fieldset>
+        <label class="brief-what">${u.brief.what}<textarea name="what" rows="2" maxlength="400" placeholder="${esc(u.brief.placeholder)}"></textarea></label>
+        <button class="btn btn-primary" type="submit">${ICON.mail}${u.brief.send}</button>
+      </form>
     </div>
   </section>
 </main>
@@ -455,6 +491,19 @@ ${topbar(L, base, alt)}
     <p class="muted">${u.made}</p>
   </div>
 </footer>
+<dialog class="palette" aria-label="${u.palette.title}" data-empty="${u.palette.empty}">
+  <input type="search" placeholder="${u.palette.search}" aria-label="${u.palette.search}" autocomplete="off" spellcheck="false">
+  <ul role="listbox">
+    ${[[u.sec.services, `#${id.services}`], [u.sec.work, `#${id.work}`], [u.sec.lab, `#${id.lab}`], [u.sec.career, `#${id.exp}`], [u.sec.press, `#${id.press}`], [u.sec.stack, `#${id.stack}`], [u.sec.contact, `#${id.contact}`]].map(([t, h]) => `<li role="option" data-href="${h}"><span>${u.palette.go}</span>${esc(t)}</li>`).join('')}
+    <li role="option" data-act="copy"><span>⌘</span>${u.palette.copy}</li>
+    <li role="option" data-href="mailto:${esc(profile.email)}"><span>@</span>${u.palette.mail}</li>
+    <li role="option" data-href="${esc(profile.linkedin)}"><span>↗</span>LinkedIn</li>
+    <li role="option" data-href="${esc(profile.github)}"><span>↗</span>GitHub</li>
+    <li role="option" data-act="theme"><span>◐</span>${u.palette.theme}</li>
+    <li role="option" data-href="${alt}"><span>${L === 'es' ? 'EN' : 'ES'}</span>${u.palette.lang}</li>
+  </ul>
+  <p class="palette-hint">${u.palette.hint} · Esc</p>
+</dialog>
 </body>
 </html>
 `;

@@ -17,7 +17,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/site.css?v=eba7659e4c">
+<link rel="stylesheet" href="/assets/css/site.css?v=213ee42fac">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Omar Quiles García">
 <meta property="og:title" content="Omar Quiles García · Ingeniería industrial, simulación y software">
@@ -35,7 +35,7 @@
 <meta name="twitter:image" content="https://omarquiles1.github.io/assets/og/og-es.png">
 <script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Omar Quiles García","url":"https://omarquiles1.github.io/","email":"mailto:quilesgo05@gmail.com","image":"https://omarquiles1.github.io/assets/img/omar-460.jpg","jobTitle":"Becario de investigación (IUTA, Universidad de Oviedo)","address":{"@type":"PostalAddress","addressRegion":"Asturias","addressCountry":"ES"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Universidad de Oviedo"},{"@type":"CollegeOrUniversity","name":"Gazi University"}],"affiliation":{"@type":"Organization","name":"Instituto Universitario de Tecnología Industrial de Asturias (IUTA)"},"award":"Hackea Avilés 2026","knowsAbout":["Vertical axis wind turbines","Fluid dynamics","MATLAB","Python","ESP32","Power electronics"],"sameAs":["https://www.linkedin.com/in/omarquilesgarc%C3%ADa/","https://github.com/omarquiles1"]}</script>
-<script src="/assets/js/site.js?v=e64465fd68" defer></script>
+<script src="/assets/js/site.js?v=bdf53cf1e4" defer></script>
 </head>
 <body>
 
@@ -51,6 +51,7 @@
       <ul class="lang" role="list" aria-label="Idioma">
         <li><span aria-current="true" lang="es">ES<span class="sr"> · Español</span></span></li><li><a href="/en/" hreflang="en" lang="en">EN<span class="sr"> · English</span></a></li>
       </ul>
+      <button class="kbd-btn" type="button" aria-label="Abrir menú rápido" aria-keyshortcuts="Control+K Meta+K" hidden><kbd>⌘K</kbd></button>
       <button class="icon-btn theme-btn" type="button" aria-label="Cambiar tema claro/oscuro"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></svg></button>
     </div>
   </div>
@@ -82,17 +83,18 @@
         </div>
         <figcaption>
           <span><strong>Omar Quiles García</strong></span>
-          <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gijón · Asturias</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Gijón · Asturias<span class="clock" data-label="hora local" hidden></span></span>
         </figcaption>
       </figure>
     </div>
-    <p class="formula" aria-hidden="true">ψ = U<sub>∞</sub>·y·(1 − R²/r²)</p>
+    <canvas class="sim" aria-hidden="true"></canvas>
+    <p class="formula" aria-hidden="true"><span class="sim-label" hidden>Simulación en vivo · flujo potencial + vórtice en tu cursor · </span>ψ = U<sub>∞</sub>·y·(1 − R²/r²)</p>
   </section>
 
   <section class="proof" aria-label="Experiencia y reconocimientos">
     <div class="wrap proof-in">
       <p class="proof-label">Experiencia y reconocimientos</p>
-      <ul role="list"><li>ArcelorMittal · Grupo DAORJE</li><li>Runitec Ingenieros</li><li>IUTA · Universidad de Oviedo</li><li>Gazi University</li><li>Hackea Avilés 2026</li><li>RTVE</li></ul>
+      <ul role="list"><li>ArcelorMittal · Grupo DAORJE</li><li>Runitek Ingenieros</li><li>IUTA · Universidad de Oviedo</li><li>Gazi University</li><li>Hackea Avilés 2026</li><li>RTVE</li></ul>
     </div>
   </section>
 
@@ -149,6 +151,20 @@
           <p class="tools-line">MATLAB<span aria-hidden="true"> · </span>Python<span aria-hidden="true"> · </span>XFOIL</p>
           <p class="case-status"><span class="dot" aria-hidden="true"></span>En curso</p>
         </div>
+        <form class="calc" hidden aria-labelledby="calc-t-es">
+          <h4 id="calc-t-es">Pruébalo: potencia de un aerogenerador de eje vertical</h4>
+          <div class="calc-grid">
+            <label>Viento<input type="range" name="v" min="2" max="15" step="0.5" value="7"><output data-unit="m/s"></output></label>
+            <label>Radio del rotor<input type="range" name="r" min="0.3" max="3" step="0.1" value="1"><output data-unit="m"></output></label>
+            <label>Altura de pala<input type="range" name="h" min="0.5" max="6" step="0.1" value="2"><output data-unit="m"></output></label>
+            <label>Coeficiente de potencia (Cp)<input type="range" name="cp" min="0.10" max="0.45" step="0.01" value="0.30"><output></output></label>
+          </div>
+          <div class="calc-out">
+            <p><span>Área barrida</span><strong class="calc-a">–</strong></p>
+            <p><span>Potencia</span><strong class="calc-p">–</strong></p>
+          </div>
+          <p class="calc-note">P = ½ · ρ · A · v³ · Cp, con ρ = 1,225 kg/m³ y A = 2·R·H. En mi investigación estudio cuánto Cp se pierde por la resistencia de los struts.</p>
+        </form>
       </li>
       <li class="card case" id="proyecto-mapaviles" data-cat="software">
         <!-- TODO: añadir el papel concreto de Omar en el equipo, las tecnologías usadas, capturas y el enlace a la demo de la app ciudadana. -->
@@ -255,7 +271,7 @@
           <p class="row-when">verano 2026</p>
           <div>
             <h4>Prácticas en el departamento de ingeniería (oficina técnica de instalaciones)</h4>
-            <p class="row-org">Runitec Ingenieros · Asturias</p>
+            <p class="row-org">Runitek Ingenieros · Asturias</p>
             <ul><li>Planos en AutoCAD de arquitectura e instalaciones, sobre todo para obra pública.</li><li>Primeras partidas de presupuesto con Presto y lectura de catálogos comerciales.</li><li>Cálculo de BIE (protección contra incendios), fontanería y saneamiento con programas específicos ejecutados en una máquina virtual (VirtualBox).</li><li>Apoyo en memorias y cálculos de instalaciones.</li></ul>
           </div>
         </li>
@@ -264,7 +280,7 @@
           <div>
             <h4>Prácticas de ingeniería en planta</h4>
             <p class="row-org">Grupo DAORJE · en ArcelorMittal · Asturias · en planta</p>
-            <ul><li>Isometrías de tuberías y pruebas de presión en planta.</li><li>Aprendizaje del proceso siderúrgico y de las instalaciones de la planta y su dinámica de producción.</li><li>Prevención de riesgos laborales (PRL), ejecución de obra nueva y sus planos.</li></ul>
+            <ul><li>Isometrías de tuberías y pruebas de presión en planta.</li><li>Aprendizaje del proceso siderúrgico y de las instalaciones de la planta y su dinámica de producción.</li><li>Prevención de riesgos laborales (PRL) en planta.</li><li>Ejecución de obra nueva y elaboración de sus planos.</li></ul>
           </div>
         </li></ol>
         </div>
@@ -322,16 +338,19 @@
           <p class="row-when">Premio · <time datetime="2026-10">oct 2026</time></p>
           <h3>Ganadores de Hackea Avilés 2026</h3>
           <p>Con MapAvilés · Mapa Vivo de Avilés. Equipo: Román Pichurin, Albert Díaz, Camila Andrea Moreno Ortiz y yo. Una experiencia genial.</p>
+          <p class="press-links">Leer en <a href="https://www.apte.org/mapaviles-gana-primera-edicion-hackea-aviles-propuesta-conectar-oferta-cultural-social-comercial" class="link-arrow" rel="noopener">APTE<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></p>
         </li>
         <li>
           <p class="row-when">Televisión · <time datetime="2026-10-26">26 oct 2026</time></p>
           <h3><a href="https://www.rtve.es/play/videos/panorama-regional/panorama-regional-26-10-26/17283731/" class="link-arrow" rel="noopener">TVE Asturias · Panorama Regional<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></h3>
           <p>Explico el proyecto MapAvilés en el informativo regional.</p>
+          
         </li>
         <li>
           <p class="row-when">Radio · <time datetime="2026-10-27">27 oct 2026</time></p>
           <h3><a href="https://www.cope.es/emisoras/asturias/asturias-provincia/aviles/noticias/mapaviles-app-creada-estudiantes-reune-vistazo-oferta-ocio-ciudad-real-20261027_3463455.html" class="link-arrow" rel="noopener">COPE Avilés<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></h3>
           <p>Entrevista a mi compañera de equipo Camila Andrea Moreno Ortiz sobre MapAvilés.</p>
+          
         </li>
       </ul>
     </div>
@@ -362,6 +381,17 @@
         <a href="https://www.linkedin.com/in/omarquilesgarc%C3%ADa/" class="btn btn-ghost btn-lg" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.8v1.5h.06c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.77 2.5 4.77 5.75v5.7h-4v-5.05c0-1.2-.02-2.75-1.7-2.75-1.7 0-1.95 1.3-1.95 2.65v5.15h-4v-11Z"/></svg>LinkedIn</a>
       </div>
       <p class="contact-mail">quilesgo05@gmail.com</p>
+      <form class="brief" hidden data-mail="quilesgo05@gmail.com" data-subject="Proyecto" data-hello="Hola, Omar:" data-when="Plazo">
+        <h3>Prepara tu mensaje en 20 segundos</h3>
+        <fieldset><legend>¿Qué necesitas?</legend>
+          <div class="brief-chips"><label><input type="checkbox" name="need" value="Simulación y cálculo"><span>Simulación y cálculo</span></label><label><input type="checkbox" name="need" value="Instalaciones"><span>Instalaciones</span></label><label><input type="checkbox" name="need" value="Prototipo electrónico"><span>Prototipo electrónico</span></label><label><input type="checkbox" name="need" value="Software o IA"><span>Software o IA</span></label><label><input type="checkbox" name="need" value="Otra cosa"><span>Otra cosa</span></label></div>
+        </fieldset>
+        <fieldset><legend>Plazo</legend>
+          <div class="brief-chips"><label><input type="radio" name="when" value="Lo antes posible"><span>Lo antes posible</span></label><label><input type="radio" name="when" value="En 1-3 meses" checked><span>En 1-3 meses</span></label><label><input type="radio" name="when" value="Más adelante, explorando"><span>Más adelante, explorando</span></label></div>
+        </fieldset>
+        <label class="brief-what">Cuéntame el problema en una frase<textarea name="what" rows="2" maxlength="400" placeholder="Ej.: queremos estimar la producción de una turbina pequeña para una nave industrial"></textarea></label>
+        <button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>Preparar correo</button>
+      </form>
     </div>
   </section>
 </main>
@@ -376,5 +406,18 @@
     <p class="muted">Web estática, sin rastreo ni cookies.</p>
   </div>
 </footer>
+<dialog class="palette" aria-label="Menú rápido" data-empty="Sin resultados">
+  <input type="search" placeholder="Escribe un comando o una sección…" aria-label="Escribe un comando o una sección…" autocomplete="off" spellcheck="false">
+  <ul role="listbox">
+    <li role="option" data-href="#servicios"><span>Ir a</span>Cómo puedo ayudarte</li><li role="option" data-href="#trabajo"><span>Ir a</span>Trabajo seleccionado</li><li role="option" data-href="#id-propia"><span>Ir a</span>I+D propia</li><li role="option" data-href="#trayectoria"><span>Ir a</span>Trayectoria</li><li role="option" data-href="#prensa"><span>Ir a</span>Prensa y reconocimientos</li><li role="option" data-href="#herramientas"><span>Ir a</span>Herramientas</li><li role="option" data-href="#contacto"><span>Ir a</span>Contacto</li>
+    <li role="option" data-act="copy"><span>⌘</span>Copiar correo</li>
+    <li role="option" data-href="mailto:quilesgo05@gmail.com"><span>@</span>Escribir un correo</li>
+    <li role="option" data-href="https://www.linkedin.com/in/omarquilesgarc%C3%ADa/"><span>↗</span>LinkedIn</li>
+    <li role="option" data-href="https://github.com/omarquiles1"><span>↗</span>GitHub</li>
+    <li role="option" data-act="theme"><span>◐</span>Cambiar tema</li>
+    <li role="option" data-href="/en/"><span>EN</span>Read in English</li>
+  </ul>
+  <p class="palette-hint">Navega con ↑ ↓ y pulsa Intro · Esc</p>
+</dialog>
 </body>
 </html>
