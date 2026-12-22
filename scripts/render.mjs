@@ -340,7 +340,7 @@ function home(L) {
 
   return `${head(L, {
     title: `${profile.name} · ${L === 'es' ? 'Ingeniería industrial, simulación y software' : 'Industrial engineering, simulation and software'}`,
-    description: profile.metaDescription[L], path: base, alt, ogImage: `/assets/og/og-${L}.png`
+    description: profile.metaDescription[L], path: base, alt, ogImage: `/assets/og/og-${L}.png?v=3`
   })}
 <body>
 ${topbar(L, base, alt)}
