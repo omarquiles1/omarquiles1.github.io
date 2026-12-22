@@ -12,6 +12,7 @@ const exp = load('experience.json');
 const proj = load('projects.json');
 const press = load('press.json');
 const stack = load('stack.json');
+const testi = load('testimonials.json');
 
 const SITE = profile.site;
 const YEAR = new Date().getFullYear();
@@ -24,51 +25,55 @@ const a = (href, label, cls = '', extra = '') =>
 
 const UI = {
   es: {
-    nav: [['sobre-mi', 'Sobre mí'], ['investigacion', 'Investigación'], ['proyectos', 'Proyectos'], ['experiencia', 'Experiencia']],
+    nav: [['servicios', 'Servicios'], ['trabajo', 'Trabajo'], ['trayectoria', 'Trayectoria'], ['contacto', 'Contacto']],
     skip: 'Saltar al contenido', menu: 'Secciones', theme: 'Cambiar tema claro/oscuro', langSwitch: 'Idioma',
-    ctaProjects: 'Ver proyectos', ctaCv: 'Descargar CV', ctaContact: 'Contacto',
-    sec: { about: 'Sobre mí', research: 'Investigación', projects: 'Proyectos', lab: 'Lo que estoy construyendo', exp: 'Experiencia', edu: 'Formación', career: 'Trayectoria', press: 'Prensa y reconocimientos', stack: 'Herramientas', contact: 'Contacto' },
+    ctaWork: 'Ver trabajo', ctaCv: 'Descargar CV', ctaContact: 'Hablemos', ctaProject: 'Hablemos de tu proyecto',
+    sec: { services: 'Cómo puedo ayudarte', work: 'Trabajo seleccionado', lab: 'I+D propia', exp: 'Experiencia', edu: 'Formación', career: 'Trayectoria', press: 'Prensa y reconocimientos', stack: 'Herramientas', contact: 'Contacto' },
     lead: {
-      research: 'Mi trabajo actual como becario en el grupo FERES del IUTA.',
-      projects: 'Proyectos de software, IA y electrónica.',
-      lab: 'Mi laboratorio personal: ideas que estoy construyendo ahora mismo.',
+      services: 'Cuatro áreas en las que ya he trabajado con problemas reales y en las que puedo aportar desde el primer día.',
+      work: 'Investigación, prototipos y producto: qué problema había, qué hice y con qué herramientas.',
+      lab: 'Líneas en las que trabajo por mi cuenta. El código, por ahora, es privado.',
       career: 'Dónde he trabajado y dónde me he formado.',
-      press: 'Lo que ha salido de los proyectos en equipo.',
       stack: 'Lo que uso para calcular, programar y construir.'
     },
-    findMe: 'Encuéntrame en', all: 'Todos', filter: 'Filtrar por categoría', ongoing: 'En desarrollo', ongoingResearch: 'Investigación en curso',
-    report: 'Ver informe (PDF)',
-    privateCode: 'Código privado', generic: 'Trabajo de prácticas · descripción genérica',
-    labNote: 'Por ahora el código no es público.',
-    contactTitle: '¿Hablamos?', contactText: 'Si te interesa algo de lo que hago, la forma más rápida de hablar conmigo es el correo. También estoy en LinkedIn.',
-    writeMe: 'Escríbeme', photoAlt: 'Retrato de Omar Quiles García', top: 'Volver arriba',
-    made: 'Web estática, sin rastreo ni cookies.', diagram: 'Esquema de doble disco actuador (DMST)'
+    research: 'Investigación', ongoing: 'En curso', report: 'Informe técnico (PDF)', privateCode: 'Código privado',
+    team: 'Equipo', context: 'Contexto',
+    contactKicker: '¿Tienes un proyecto?', contactTitle: 'Cuéntame qué quieres construir.',
+    contactText: 'Ingeniería, simulación, prototipos o automatización con IA. Escríbeme con el problema y te respondo personalmente.',
+    writeMe: 'Escríbeme', copy: 'Copiar correo', copied: 'Copiado', photoAlt: 'Retrato de Omar Quiles García', top: 'Volver arriba',
+    made: 'Web estática, sin rastreo ni cookies.', diagram: 'Esquema de doble disco actuador (DMST)',
+    readOn: 'Leer en', vcard: 'Guardar contacto', testi: 'Lo que dicen', sim: 'Simulación en vivo · flujo potencial + vórtice en tu cursor', localTime: 'hora local',
+    calc: { title: 'Pruébalo: potencia de un aerogenerador de eje vertical', wind: 'Viento', radius: 'Radio del rotor', height: 'Altura de pala', cp: 'Coeficiente de potencia (Cp)', area: 'Área barrida', power: 'Potencia', note: 'P = ½ · ρ · A · v³ · Cp, con ρ = 1,225 kg/m³ y A = 2·R·H. En mi investigación estudio cuánto Cp se pierde por la resistencia de los struts.' },
+    brief: { title: 'Prepara tu mensaje en 20 segundos', need: '¿Qué necesitas?', needs: ['Simulación y cálculo', 'Instalaciones', 'Prototipo electrónico', 'Software o IA', 'Otra cosa'], when: 'Plazo', whens: ['Lo antes posible', 'En 1-3 meses', 'Más adelante, explorando'], what: 'Cuéntame el problema en una frase', placeholder: 'Ej.: queremos estimar la producción de una turbina pequeña para una nave industrial', send: 'Preparar correo', subject: 'Proyecto', hello: 'Hola, Omar:' },
+    palette: { open: 'Abrir menú rápido', title: 'Menú rápido', search: 'Escribe un comando o una sección…', empty: 'Sin resultados', go: 'Ir a', copy: 'Copiar correo', mail: 'Escribir un correo', theme: 'Cambiar tema', lang: 'Read in English', hint: 'Navega con ↑ ↓ y pulsa Intro' }
   },
   en: {
-    nav: [['about', 'About'], ['research', 'Research'], ['projects', 'Projects'], ['experience', 'Experience']],
+    nav: [['services', 'Services'], ['work', 'Work'], ['career', 'Career'], ['contact', 'Contact']],
     skip: 'Skip to content', menu: 'Sections', theme: 'Toggle light/dark theme', langSwitch: 'Language',
-    ctaProjects: 'See projects', ctaCv: 'Download CV', ctaContact: 'Contact',
-    sec: { about: 'About me', research: 'Research', projects: 'Projects', lab: 'What I am building', exp: 'Experience', edu: 'Education', career: 'Career', press: 'Press & awards', stack: 'Tools', contact: 'Contact' },
+    ctaWork: 'See work', ctaCv: 'Download CV', ctaContact: "Let's talk", ctaProject: 'Tell me about your project',
+    sec: { services: 'How I can help', work: 'Selected work', lab: 'Own R&D', exp: 'Experience', edu: 'Education', career: 'Career', press: 'Press & awards', stack: 'Tools', contact: 'Contact' },
     lead: {
-      research: 'My current work as a research scholar in the FERES group at IUTA.',
-      projects: 'Software, AI and electronics projects.',
-      lab: 'My personal lab: ideas I am building right now.',
+      services: 'Four areas where I have already worked on real problems and where I can contribute from day one.',
+      work: 'Research, prototypes and product: the problem, what I did and the tools I used.',
+      lab: 'Lines I work on independently. The code is private for now.',
       career: 'Where I have worked and studied.',
-      press: 'What came out of the team projects.',
       stack: 'What I use to calculate, code and build.'
     },
-    findMe: 'Find me on', all: 'All', filter: 'Filter by category', ongoing: 'In development', ongoingResearch: 'Ongoing research',
-    report: 'View report (PDF)',
-    privateCode: 'Private code', generic: 'Internship work · generic description',
-    labNote: 'For now the code is not public.',
-    contactTitle: "Let's talk", contactText: 'If something I do interests you, email is the fastest way to reach me. I am also on LinkedIn.',
-    writeMe: 'Email me', photoAlt: 'Portrait of Omar Quiles García', top: 'Back to top',
-    made: 'Static site, no tracking or cookies.', diagram: 'Double actuator disc scheme (DMST)'
+    research: 'Research', ongoing: 'Ongoing', report: 'Technical report (PDF)', privateCode: 'Private code',
+    team: 'Team', context: 'Context',
+    contactKicker: 'Have a project?', contactTitle: 'Tell me what you want to build.',
+    contactText: 'Engineering, simulation, prototypes or AI automation. Email me the problem and I will reply personally.',
+    writeMe: 'Email me', copy: 'Copy email', copied: 'Copied', photoAlt: 'Portrait of Omar Quiles García', top: 'Back to top',
+    made: 'Static site, no tracking or cookies.', diagram: 'Double actuator disc scheme (DMST)',
+    readOn: 'Read on', vcard: 'Save contact', testi: 'What people say', sim: 'Live simulation · potential flow + a vortex at your cursor', localTime: 'local time',
+    calc: { title: 'Try it: power of a vertical axis wind turbine', wind: 'Wind', radius: 'Rotor radius', height: 'Blade height', cp: 'Power coefficient (Cp)', area: 'Swept area', power: 'Power', note: 'P = ½ · ρ · A · v³ · Cp, with ρ = 1.225 kg/m³ and A = 2·R·H. In my research I study how much Cp is lost to strut drag.' },
+    brief: { title: 'Draft your message in 20 seconds', need: 'What do you need?', needs: ['Simulation and calculation', 'Building services', 'Electronics prototype', 'Software or AI', 'Something else'], when: 'Timeline', whens: ['As soon as possible', 'In 1-3 months', 'Later, exploring'], what: 'Describe the problem in one sentence', placeholder: 'e.g. we want to estimate the output of a small turbine for an industrial building', send: 'Draft email', subject: 'Project', hello: 'Hi Omar,' },
+    palette: { open: 'Open quick menu', title: 'Quick menu', search: 'Type a command or a section…', empty: 'No results', go: 'Go to', copy: 'Copy email', mail: 'Write an email', theme: 'Toggle theme', lang: 'Leer en español', hint: 'Use ↑ ↓ and press Enter' }
   }
 };
 const IDS = {
-  es: { about: 'sobre-mi', research: 'investigacion', projects: 'proyectos', lab: 'laboratorio', exp: 'experiencia', press: 'prensa', stack: 'herramientas', contact: 'contacto' },
-  en: { about: 'about', research: 'research', projects: 'projects', lab: 'lab', exp: 'experience', press: 'press', stack: 'tools', contact: 'contact' }
+  es: { services: 'servicios', work: 'trabajo', lab: 'id-propia', exp: 'trayectoria', press: 'prensa', stack: 'herramientas', contact: 'contacto' },
+  en: { services: 'services', work: 'work', lab: 'rnd', exp: 'career', press: 'press', stack: 'tools', contact: 'contact' }
 };
 
 // Iconos de trazo (24×24). Los de marca van rellenos.
@@ -116,8 +121,7 @@ function streamlines() {
   }
   const body = paths.map((d, i) => `<path class="sl" d="${d}"/>${i % 2 ? '' : `<path class="sp" style="animation-delay:-${((i * 0.83) % 6).toFixed(2)}s" d="${d}"/>`}`).join('');
   return `<svg class="flow" viewBox="0 0 ${W} ${H}" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-      <defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="#38BDF8" stop-opacity="0"/><stop offset=".35" stop-color="#38BDF8" stop-opacity=".9"/><stop offset=".8" stop-color="#38BDF8"/><stop offset="1" stop-color="#38BDF8" stop-opacity=".2"/></linearGradient></defs>
-      <g stroke="url(#fg)">${body}</g>
+      <g>${body}</g>
     </svg>`;
 }
 
@@ -158,7 +162,7 @@ function dmstDiagram(L) {
 
 const secHead = (n, title, id, lead) => `
     <header class="sec-head">
-      <p class="eyebrow" aria-hidden="true"><span>${String(n).padStart(2, '0')}</span></p>
+      <p class="kicker"><span>${String(n).padStart(2, '0')}</span></p>
       <h2 id="${id}-t">${esc(title)}</h2>
       ${lead ? `<p class="lead">${esc(lead)}</p>` : ''}
     </header>`;
@@ -186,7 +190,7 @@ function head(L, { title, description, path, alt, ogImage }) {
 <meta name="description" content="${esc(description)}">
 <meta name="author" content="${esc(profile.name)}">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#0B1424">
+<meta name="theme-color" content="#0A0A0B">
 <link rel="canonical" href="${SITE}${path}">
 <link rel="alternate" hreflang="${L}" href="${SITE}${path}">
 <link rel="alternate" hreflang="${other}" href="${SITE}${alt}">
@@ -194,7 +198,7 @@ function head(L, { title, description, path, alt, ogImage }) {
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/sora-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/plex-sans-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/site.css?v=${ver('assets/css/site.css')}">
 <meta property="og:type" content="profile">
@@ -225,17 +229,18 @@ function topbar(L, base, alt) {
 <a class="skip" href="#main">${u.skip}</a>
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="${base}"><span class="brand-mark" aria-hidden="true">OQ</span><span class="brand-name">${esc(profile.name)}</span></a>
+    <a class="brand" href="${base}"><span class="brand-mark" aria-hidden="true">OQ</span><span class="brand-name">Omar Quiles</span></a>
     <nav class="nav" aria-label="${u.menu}">
       <ul role="list">${u.nav.map(([id, t]) => `<li><a href="${base}#${id}">${t}</a></li>`).join('')}</ul>
     </nav>
     <div class="tools">
-      ${a(`${base}#${IDS[L].contact}`, u.ctaContact, 'pill pill-accent nav-cta')}
+      ${a(`${base}#${IDS[L].contact}`, u.ctaContact, 'btn btn-primary btn-sm nav-cta')}
       <ul class="lang" role="list" aria-label="${u.langSwitch}">
         ${langs.map(([code, href, name]) => code === L
           ? `<li><span aria-current="true" lang="${code}">${code.toUpperCase()}<span class="sr"> · ${name}</span></span></li>`
           : `<li><a href="${href}" hreflang="${code}" lang="${code}">${code.toUpperCase()}<span class="sr"> · ${name}</span></a></li>`).join('')}
       </ul>
+      <button class="kbd-btn" type="button" aria-label="${u.palette.open}" aria-keyshortcuts="Control+K Meta+K" hidden><kbd>⌘K</kbd></button>
       <button class="icon-btn theme-btn" type="button" aria-label="${u.theme}">${ICON.theme}</button>
     </div>
   </div>
@@ -247,14 +252,13 @@ function home(L) {
   const base = L === 'es' ? '/' : '/en/';
   const alt = L === 'es' ? '/en/' : '/';
   const r = proj.research;
-  const cats = Object.entries(proj.categories).filter(([k]) => proj.projects.some((p) => p.category === k));
   const cv = profile.cv.available
-    ? a(profile.cv[L], `${ICON.download}${u.ctaCv}`, 'btn btn-ghost')
-    : '<!-- TODO: CV oculto hasta que existan assets/cv/CV_Omar_Quiles_ES.pdf y _EN.pdf (profile.json → cv.available) -->';
+    ? a(profile.cv[L], `${ICON.download}${u.ctaCv}`, 'btn btn-ghost', ' download')
+    : '';
   const eduId = L === 'es' ? 'formacion' : 'education';
   const projAnchor = (pid) => `${L === 'es' ? 'proyecto' : 'project'}-${pid}`;
-  const statTarget = { edu: eduId, exp: id.exp, mapaviles: projAnchor('mapaviles') };
-  const handle = (url) => decodeURIComponent(url.replace(/\/$/, '').split('/').pop());
+  const tag = (t) => esc(typeof t === 'string' ? t : t[L]);
+  const tools = (list) => `<p class="tools-line">${list.map(tag).join('<span aria-hidden="true"> · </span>')}</p>`;
 
   const thumb = (p) => p.thumb
     ? `<picture>
@@ -268,49 +272,74 @@ function home(L) {
     if (!p.gallery?.length) return '';
     const files = p.gallery.map((g) => ({ ...g, src: `/assets/img/projects/${p.id}-${g.file}` }));
     if (!files.every((g) => existsSync(join(ROOT, `${g.src.slice(1)}.webp`)))) return '';
-    // Miniaturas 4:3 con pie; el enlace abre la imagen completa (site.js la muestra en un <dialog>).
     return `<ul class="gallery" role="list">${files.map((g) => `<li><figure>${a(`${g.src}-full.jpg`, `<picture><source type="image/avif" srcset="${g.src}.avif"><source type="image/webp" srcset="${g.src}.webp"><img src="${g.src}.jpg" width="320" height="240" loading="lazy" decoding="async" alt="${esc(g.alt[L])}"></picture>`, 'zoom', ` data-caption="${esc(g.alt[L])}"`)}<figcaption>${esc(g.caption[L])}</figcaption></figure></li>`).join('')}</ul>`;
   };
-  const tag = (t) => esc(typeof t === 'string' ? t : t[L]);
 
-  const card = (p) => `
-      <li class="card" id="${projAnchor(p.id)}" data-cat="${p.category}">
+  // Caso de estudio: medio a un lado, ficha al otro. La investigación va primero.
+  const researchCase = `
+      <li class="card case" id="${L === 'es' ? 'investigacion' : 'research'}" data-cat="${r.category}">
+        <div class="case-media case-diagram">${dmstDiagram(L)}</div>
+        <div class="case-body">
+          <p class="case-meta"><span>01</span><span>${u.research} · IUTA – FERES</span><span>${esc(r.year)}</span></p>
+          <h3>${esc(r.title[L])}</h3>
+          <p>${esc(r.summary[L])}</p>
+          <dl class="case-facts"><div><dt>${u.context}</dt><dd>${esc(r.context[L])}</dd></div></dl>
+          ${tools(r.tools)}
+          <p class="case-status"><span class="dot" aria-hidden="true"></span>${u.ongoing}</p>
+        </div>
+        <form class="calc" hidden aria-labelledby="calc-t-${L}">
+          <h4 id="calc-t-${L}">${u.calc.title}</h4>
+          <div class="calc-grid">
+            <label>${u.calc.wind}<input type="range" name="v" min="2" max="15" step="0.5" value="7"><output data-unit="m/s"></output></label>
+            <label>${u.calc.radius}<input type="range" name="r" min="0.3" max="3" step="0.1" value="1"><output data-unit="m"></output></label>
+            <label>${u.calc.height}<input type="range" name="h" min="0.5" max="6" step="0.1" value="2"><output data-unit="m"></output></label>
+            <label>${u.calc.cp}<input type="range" name="cp" min="0.10" max="0.45" step="0.01" value="0.30"><output></output></label>
+          </div>
+          <div class="calc-out">
+            <p><span>${u.calc.area}</span><strong class="calc-a">–</strong></p>
+            <p><span>${u.calc.power}</span><strong class="calc-p">–</strong></p>
+          </div>
+          <p class="calc-note">${u.calc.note}</p>
+        </form>
+      </li>`;
+
+  const card = (p, i) => `
+      <li class="card case" id="${projAnchor(p.id)}" data-cat="${p.category}">
         ${[p._todo, p._todoGallery && !gallery(p) ? p._todoGallery : '', p._todoTeam && !p.team?.text ? p._todoTeam : '', p._todoReport && !p.reportAvailable ? p._todoReport : ''].filter(Boolean).map((x) => `<!-- ${esc(x)} -->`).join('')}
-        <div class="card-media media-${p.art || 'photo'}">${thumb(p)}${p.credit ? a(p.credit.href, esc(L === 'es' ? p.credit.text : p.credit.textEn), 'credit') : ''}</div>
-        <div class="card-body">
-          <p class="chips"><span class="chip">${esc(proj.categories[p.category][L])}</span>${p.badge ? `<span class="chip chip-soft">${esc(p.badge[L])}</span>` : ''}</p>
+        <div class="case-media">${thumb(p)}${p.credit ? a(p.credit.href, esc(L === 'es' ? p.credit.text : p.credit.textEn), 'credit') : ''}</div>
+        <div class="case-body">
+          <p class="case-meta"><span>${String(i + 2).padStart(2, '0')}</span><span>${esc(proj.categories[p.category][L])}${p.badge ? ` · ${esc(p.badge[L])}` : ''}</span><span>${esc(p.year || '')}</span></p>
           <h3>${esc(p.title[L])}</h3>
-          <p class="card-text">${esc(p.text[L])}</p>
-          ${p.team?.text?.[L] ? `<p class="card-text">${esc(p.team.text[L])}</p>` : ''}
+          <p>${esc(p.text[L])}</p>
+          ${p.team?.text?.[L] ? `<dl class="case-facts"><div><dt>${u.team}</dt><dd>${esc(p.team.text[L])}</dd></div></dl>` : ''}
           ${gallery(p)}
-          <div class="card-bottom">
-            ${p.tags?.length ? `<ul class="tags" role="list">${p.tags.map((t) => `<li>${tag(t)}</li>`).join('')}</ul>` : ''}
-            ${p.links?.length || p.reportAvailable || !p.noRepo ? `<div class="card-foot">
-              ${p.links?.length ? `<ul class="links" role="list">${p.links.map((l) => `<li>${a(l.href, `${esc(l.label[L])}${ICON.ext}`)}</li>`).join('')}</ul>` : ''}
-              ${p.reportAvailable && p.report?.href ? `<p class="report">${a(p.report.href, `${u.report}${ICON.ext}`, 'btn-report', ' target="_blank" rel="noopener"')}</p>` : ''}
-              ${p.noRepo ? '' : `<p class="meta">${p.category === 'instalaciones' ? `${ICON.brief}${u.generic}` : `${ICON.lock}${u.privateCode}`}</p>`}
-            </div>` : ''}
+          ${p.tags?.length ? tools(p.tags) : ''}
+          <div class="case-links">
+            ${(p.links || []).map((l) => a(l.href, `${esc(l.label[L])}${ICON.ext}`, 'link-arrow')).join('')}
+            ${p.reportAvailable && p.report?.href ? a(p.report.href, `${u.report}${ICON.ext}`, 'link-arrow', ' target="_blank" rel="noopener"') : ''}
+            ${p.noRepo || p.links?.length ? '' : `<span class="meta">${ICON.lock}${u.privateCode}</span>`}
           </div>
         </div>
       </li>`;
 
-  const tl = (items, kind) => items.map((e) => `
-        <li class="tl-item">
-          ${e.when[L] ? `<p class="when">${esc(e.when[L])}</p>` : ''}
-          <h4>${esc(e.title[L])}</h4>
-          <p class="org">${esc(kind === 'exp' ? e.org : e.org[L])}${kind === 'exp' ? ` <span>· ${esc(e.where[L])}</span>` : ''}</p>
-          ${kind === 'exp' ? `<ul>${e.points[L].map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : (e.note[L] ? `<p>${esc(e.note[L])}</p>` : '')}
-        </li>`).join('');
+  const row = (e, kind) => `
+        <li class="row">
+          <p class="row-when">${esc(e.when[L] || '')}</p>
+          <div>
+            <h4>${esc(e.title[L])}</h4>
+            <p class="row-org">${esc(kind === 'exp' ? e.org : e.org[L])}${kind === 'exp' ? ` · ${esc(e.where[L])}` : ''}</p>
+            ${kind === 'exp' ? `<ul>${e.points[L].map((p) => `<li>${esc(p)}</li>`).join('')}</ul>` : (e.note[L] ? `<p>${esc(e.note[L])}</p>` : '')}
+          </div>
+        </li>`;
 
-  const pressIcon = [ICON.trophy, ICON.tv, ICON.radio];
   const fmtDate = (d) => {
     const [y, m, day] = d.split('-').map(Number);
     const dt = new Date(Date.UTC(y, (m || 1) - 1, day || 1));
-    return dt.toLocaleDateString(L === 'es' ? 'es-ES' : 'en-GB', { ...(day ? { day: 'numeric' } : {}), month: 'long', year: 'numeric', timeZone: 'UTC' });
+    return dt.toLocaleDateString(L === 'es' ? 'es-ES' : 'en-GB', { ...(day ? { day: 'numeric' } : {}), month: 'short', year: 'numeric', timeZone: 'UTC' });
   };
 
   return `${head(L, {
-    title: `${profile.name} · ${L === 'es' ? 'Ingeniería industrial, fluidos y software' : 'Industrial engineering, fluids and software'}`,
+    title: `${profile.name} · ${L === 'es' ? 'Ingeniería industrial, simulación y software' : 'Industrial engineering, simulation and software'}`,
     description: profile.metaDescription[L], path: base, alt, ogImage: `/assets/og/og-${L}.png`
   })}
 <body>
@@ -319,139 +348,124 @@ ${topbar(L, base, alt)}
   <section class="hero" aria-labelledby="hero-t">
     <div class="wrap hero-in">
       <div class="hero-text">
-        <p class="hello">${esc(profile.greeting[L])}</p>
-        <h1 id="hero-t"><span>Omar</span> <span>Quiles García</span></h1>
-        <p class="headline">${esc(profile.headline[L])}</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>${esc(profile.availability[L])}</p>
+        <p class="kicker hero-kicker">${esc(profile.eyebrow[L])}</p>
+        <h1 id="hero-t">${esc(profile.heroTitle[L])}</h1>
+        <p class="hero-lead">${esc(profile.heroLead[L])}</p>
         <div class="cta">
-          ${a(`${base}#${id.projects}`, `${u.ctaProjects}${ICON.arrow}`, 'btn btn-accent')}
-          ${a(`${base}#${id.contact}`, u.ctaContact, 'btn btn-ghost')}
+          ${a(`${base}#${id.contact}`, `${u.ctaProject}${ICON.arrow}`, 'btn btn-primary')}
+          ${a(`${base}#${id.work}`, u.ctaWork, 'btn btn-ghost')}
           ${cv}
         </div>
-        <ul class="social" role="list">
-          <li>${a(profile.linkedin, `${ICON.linkedin}<span class="sr">LinkedIn</span>`)}</li>
-          <li>${a(profile.github, `${ICON.github}<span class="sr">GitHub</span>`)}</li>
-          <li>${a(`mailto:${profile.email}`, `${ICON.mail}<span class="sr">Email</span>`)}</li>
-        </ul>
       </div>
       <figure class="portrait">
         ${streamlines()}
         <div class="portrait-ring">
-          <picture>
-            <source type="image/avif" srcset="${profile.photo}-320.avif 320w, ${profile.photo}-460.avif 460w" sizes="(min-width: 960px) 320px, 240px">
-            <source type="image/webp" srcset="${profile.photo}-320.webp 320w, ${profile.photo}-460.webp 460w" sizes="(min-width: 960px) 320px, 240px">
-            <img src="${profile.photo}-460.jpg" width="460" height="460" alt="${u.photoAlt}" fetchpriority="high">
-          </picture>
-          <span class="award">${ICON.trophy}${esc(profile.badge[L])}</span>
+        <picture>
+          <source type="image/avif" srcset="${profile.photo}-320.avif 320w, ${profile.photo}-460.avif 460w" sizes="(min-width: 960px) 340px, 200px">
+          <source type="image/webp" srcset="${profile.photo}-320.webp 320w, ${profile.photo}-460.webp 460w" sizes="(min-width: 960px) 340px, 200px">
+          <img src="${profile.photo}-460.jpg" width="460" height="460" alt="${u.photoAlt}" fetchpriority="high">
+        </picture>
         </div>
-        <figcaption><span class="place">${ICON.pin}${esc(profile.place[L])}</span><span class="place-note">${esc(profile.placeNote[L])}</span></figcaption>
+        <figcaption>
+          <span><strong>${esc(profile.name)}</strong></span>
+          <span>${ICON.pin}${esc(profile.place[L])}<span class="clock" data-label="${u.localTime}" hidden></span></span>
+        </figcaption>
       </figure>
     </div>
-    <p class="formula" aria-hidden="true">ψ = U<sub>∞</sub>·y·(1 − R²/r²)</p>
+    <canvas class="sim" aria-hidden="true"></canvas>
+    <p class="formula" aria-hidden="true"><span class="sim-label" hidden>${u.sim} · </span>ψ = U<sub>∞</sub>·y·(1 − R²/r²)</p>
+  </section>
+
+  <section class="proof" aria-label="${esc(profile.proofLabel[L])}">
+    <div class="wrap proof-in">
+      <p class="proof-label">${esc(profile.proofLabel[L])}</p>
+      <ul role="list">${profile.proof.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+    </div>
   </section>
 
   <div class="wrap">
-    <ul class="stats" role="list">
-      ${profile.stats.map((s) => `<li>${a(`${base}#${statTarget[s.target]}`, `
-        <span class="reg" aria-hidden="true"></span>
-        <strong>${esc(s.value[L])}</strong><span class="stat-dim" aria-hidden="true"></span>
-        <span class="stat-label">${esc(s.label[L])}</span>`, 'stat')}</li>`).join('')}
+    <ul class="metrics" role="list">
+      ${profile.metrics.map((m) => `<li><strong>${esc(m.value[L])}</strong><span>${esc(m.label[L])}</span></li>`).join('')}
     </ul>
   </div>
 
-  <section id="${id.about}" class="sec" aria-labelledby="${id.about}-t">
-    <div class="wrap">
-      <div class="about">
-        <div>
-          ${secHead(1, u.sec.about, id.about)}
-          <div class="prose">${profile.about[L].map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+  <section class="glance-sec" aria-labelledby="glance-t">
+    <div class="wrap glance">
+      <div class="glance-head">
+        <h2 id="glance-t" class="kicker">${esc(profile.glance.title[L])}</h2>
+        <div class="glance-actions">
+          ${profile.cv.available ? a(profile.cv[L], `${ICON.download}${u.ctaCv} (PDF)`, 'link-arrow', ' download') : ''}
+          ${a('/omar-quiles.vcf', `${ICON.brief}${u.vcard}`, 'link-arrow', ' download')}
         </div>
-        <aside class="find" aria-label="${u.findMe}">
-          <h3>${u.findMe}</h3>
-          <ul role="list">
-            <li>${a(profile.linkedin, `<span class="find-ic">${ICON.linkedin}</span><span><strong>LinkedIn</strong><small>${esc(profile.name)}</small></span>`)}</li>
-            <li>${a(profile.github, `<span class="find-ic">${ICON.github}</span><span><strong>GitHub</strong><small>@${esc(handle(profile.github))}</small></span>`)}</li>
-            <li>${a(`mailto:${profile.email}`, `<span class="find-ic">${ICON.mail}</span><span><strong>Email</strong><small>${esc(profile.email)}</small></span>`)}</li>
-          </ul>
-        </aside>
       </div>
-      <ul class="focus" role="list">
-        ${profile.focus.map((f) => `<li><span class="focus-ic">${ICON[f.icon]}</span><h3>${esc(f.title[L])}</h3><p>${esc(f.text[L])}</p></li>`).join('')}
-      </ul>
+      <dl class="glance-list">${profile.glance.rows.map((r) => `<div><dt>${esc(r.k[L])}</dt><dd>${esc(r.v[L])}</dd></div>`).join('')}</dl>
     </div>
   </section>
 
-  <section class="band" aria-label="${esc(profile.quoteLabel[L])}">
+  <section id="${id.services}" class="sec" aria-labelledby="${id.services}-t">
     <div class="wrap">
-      <p class="band-label">${esc(profile.quoteLabel[L])}</p>
-      <blockquote><p>«${esc(profile.quote[L])}»</p></blockquote>
-    </div>
-  </section>
-
-  <section id="${id.research}" class="sec" aria-labelledby="${id.research}-t">
-    <div class="wrap">
-      ${secHead(2, u.sec.research, id.research, u.lead.research)}
-      <article class="feature">
-        <div class="feature-text">
-          <p class="chips"><span class="chip chip-live">${u.ongoingResearch}</span><span class="chip">IUTA · FERES</span></p>
-          <h3>${esc(r.title[L])}</h3>
-          <p>${esc(r.summary[L])}</p>
-          <p class="muted">${esc(r.context[L])}</p>
-          <ul class="tags" role="list">${r.tools.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
-        </div>
-        <div class="feature-media">${dmstDiagram(L)}</div>
-      </article>
-    </div>
-  </section>
-
-  <section id="${id.projects}" class="sec sec-alt" aria-labelledby="${id.projects}-t">
-    <div class="wrap">
-      ${secHead(3, u.sec.projects, id.projects, u.lead.projects)}
-      <div class="filters" role="group" aria-label="${u.filter}">
-        <button type="button" aria-pressed="true" data-filter="all">${u.all}</button>
-        ${cats.map(([k, v]) => `<button type="button" aria-pressed="false" data-filter="${k}">${esc(v[L])}</button>`).join('')}
+      ${secHead(1, u.sec.services, id.services, u.lead.services)}
+      <ol class="services" role="list">
+        ${profile.services.map((s, i) => `<li><span class="svc-n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(s.title[L])}</h3><p>${esc(s.text[L])}</p><p class="tools-line">${esc(s.tools)}</p></li>`).join('')}
+      </ol>
+      <div class="principles">
+        <h3 class="col-title">${esc(profile.principles.title[L])}</h3>
+        <ol role="list">${profile.principles.items.map((x) => `<li><strong>${esc(x.t[L])}</strong><span>${esc(x.d[L])}</span></li>`).join('')}</ol>
       </div>
-      <ul class="cards" role="list">${proj.projects.map(card).join('')}
-      </ul>
     </div>
   </section>
+
+  <section id="${id.work}" class="sec sec-alt" aria-labelledby="${id.work}-t">
+    <div class="wrap">
+      ${secHead(2, u.sec.work, id.work, u.lead.work)}
+      <ol class="cards cases" role="list">${researchCase}${proj.projects.map(card).join('')}
+      </ol>
+    </div>
+  </section>
+
+  ${testi.items.length ? `<section class="sec testi-sec" aria-labelledby="testi-t">
+    <div class="wrap">
+      <h2 id="testi-t" class="kicker">${u.testi}</h2>
+      <ul class="testi" role="list">${testi.items.map((t) => `<li><blockquote><p>“${esc(t.quote[L])}”</p></blockquote><p class="testi-who">${t.href ? a(t.href, esc(t.name)) : esc(t.name)}<span>${esc(t.role[L])}</span></p></li>`).join('')}</ul>
+    </div>
+  </section>` : '<!-- Recomendaciones: añade items en data/testimonials.json y la sección aparece aquí -->'}
 
   <section id="${id.lab}" class="sec" aria-labelledby="${id.lab}-t">
-    <div class="wrap">
-      ${secHead(4, u.sec.lab, id.lab, u.lead.lab)}
-      <ul class="lab" role="list">
-        ${proj.lab.map((x) => `<li><p class="status">${u.ongoing}</p><h3>${esc(x.title[L])}</h3><p>${esc(x.text[L])}</p></li>`).join('')}
+    <div class="wrap split">
+      ${secHead(3, u.sec.lab, id.lab, u.lead.lab)}
+      <ul class="list" role="list">
+        ${proj.lab.map((x) => `<li><h3>${esc(x.title[L])}</h3><p>${esc(x.text[L])}</p></li>`).join('')}
       </ul>
-      <p class="note-line">${ICON.lock}${u.labNote}</p>
     </div>
   </section>
 
   <section id="${id.exp}" class="sec sec-alt" aria-labelledby="${id.exp}-t">
     <div class="wrap">
-      ${secHead(5, u.sec.career, id.exp, u.lead.career)}
+      ${secHead(4, u.sec.career, id.exp, u.lead.career)}
       <div class="career">
         <div>
-          <h3 class="col-title">${ICON.brief}${u.sec.exp}</h3>
-          <ol class="tl" role="list">${tl(exp.experience, 'exp')}</ol>
+          <h3 class="col-title">${u.sec.exp}</h3>
+          <ol class="rows" role="list">${exp.experience.map((e) => row(e, 'exp')).join('')}</ol>
         </div>
         <div>
-          <h3 class="col-title" id="${eduId}">${ICON.cap}${u.sec.edu}</h3>
-          <ol class="tl" role="list">${tl(exp.education, 'edu')}</ol>
+          <h3 class="col-title" id="${eduId}">${u.sec.edu}</h3>
+          <ol class="rows" role="list">${exp.education.map((e) => row(e, 'edu')).join('')}</ol>
         </div>
       </div>
     </div>
   </section>
 
   <section id="${id.press}" class="sec" aria-labelledby="${id.press}-t">
-    <div class="wrap">
-      ${secHead(6, u.sec.press, id.press, u.lead.press)}
-      <ul class="press" role="list">
-        ${press.items.map((p, i) => `
-        <li class="${i === 0 ? 'press-main' : ''}">
-          ${p._todo ? `<!-- ${esc(p._todo)} -->` : ''}
-          <span class="press-ic">${pressIcon[i] || ICON.trophy}</span>
-          <p class="when">${esc(p.kind[L])} · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>
-          <h3>${p.href ? a(p.href, esc(p.title[L])) : esc(p.title[L])}</h3>
+    <div class="wrap split">
+      ${secHead(5, u.sec.press, id.press)}
+      <ul class="list press" role="list">
+        ${press.items.map((p) => `
+        <li>
+          <p class="row-when">${esc(p.kind[L])} · <time datetime="${p.date}">${fmtDate(p.date)}</time></p>
+          <h3>${p.href ? a(p.href, `${esc(p.title[L])}${ICON.ext}`, 'link-arrow') : esc(p.title[L])}</h3>
           <p>${esc(p.text[L])}</p>
+          ${p.links?.length ? `<p class="press-links">${u.readOn} ${p.links.map((l) => a(l.href, `${esc(l.label)}${ICON.ext}`, 'link-arrow')).join(' ')}</p>` : ''}
         </li>`).join('')}
       </ul>
     </div>
@@ -459,46 +473,69 @@ ${topbar(L, base, alt)}
 
   <section id="${id.stack}" class="sec sec-alt" aria-labelledby="${id.stack}-t">
     <div class="wrap">
-      ${secHead(7, u.sec.stack, id.stack, u.lead.stack)}
-      <div class="stack">
-        ${stack.groups.map((g, i) => `
-        <div class="stack-card">
-          <h3>${ICON[STACK_ICONS[i]] || ''}${esc(g.title[L])}</h3>
-          <ul class="pills" role="list">${g.items.map((it) => `<li>${esc(L === 'en' ? stack.en_overrides[it] || it : it)}</li>`).join('')}</ul>
-        </div>`).join('')}
-      </div>
+      ${secHead(6, u.sec.stack, id.stack, u.lead.stack)}
+      <dl class="stack">
+        ${stack.groups.map((g) => `<div><dt>${esc(g.title[L])}</dt><dd>${g.items.map((it) => esc(L === 'en' ? stack.en_overrides[it] || it : it)).join('<span aria-hidden="true"> · </span>')}</dd></div>`).join('')}
+      </dl>
     </div>
   </section>
 
   <section id="${id.contact}" class="contact" aria-labelledby="${id.contact}-t">
     <div class="wrap contact-in">
-      <div>
-        <p class="eyebrow"><span>08</span> ${u.sec.contact}</p>
-        <h2 id="${id.contact}-t">${u.contactTitle}</h2>
-        <p>${u.contactText}</p>
+      <p class="kicker">${u.contactKicker}</p>
+      <h2 id="${id.contact}-t">${u.contactTitle}</h2>
+      <p class="contact-text">${u.contactText}</p>
+      <div class="cta">
+        ${a(`mailto:${profile.email}`, `${ICON.mail}${u.writeMe}`, 'btn btn-primary btn-lg')}
+        <button class="btn btn-ghost btn-lg copy-mail" type="button" data-mail="${esc(profile.email)}" data-done="${u.copied}" hidden>${u.copy}</button>
+        ${a(profile.linkedin, `${ICON.linkedin}LinkedIn`, 'btn btn-ghost btn-lg')}
       </div>
-      <div class="contact-actions">
-        ${a(`mailto:${profile.email}`, `${ICON.mail}${u.writeMe}`, 'btn btn-accent btn-lg')}
-        <p class="contact-mail">${esc(profile.email)}</p>
-        <ul class="social" role="list">
-          <li>${a(profile.linkedin, `${ICON.linkedin}<span class="sr">LinkedIn</span>`)}</li>
-          <li>${a(profile.github, `${ICON.github}<span class="sr">GitHub</span>`)}</li>
-        </ul>
-      </div>
+      <p class="contact-mail">${esc(profile.email)}</p>
+      <form class="brief" hidden data-mail="${esc(profile.email)}" data-subject="${u.brief.subject}" data-hello="${u.brief.hello}" data-when="${u.brief.when}">
+        <h3>${u.brief.title}</h3>
+        <fieldset><legend>${u.brief.need}</legend>
+          <div class="brief-chips">${u.brief.needs.map((n) => `<label><input type="checkbox" name="need" value="${esc(n)}"><span>${esc(n)}</span></label>`).join('')}</div>
+        </fieldset>
+        <fieldset><legend>${u.brief.when}</legend>
+          <div class="brief-chips">${u.brief.whens.map((n, i) => `<label><input type="radio" name="when" value="${esc(n)}"${i === 1 ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div>
+        </fieldset>
+        <label class="brief-what">${u.brief.what}<textarea name="what" rows="2" maxlength="400" placeholder="${esc(u.brief.placeholder)}"></textarea></label>
+        <button class="btn btn-primary" type="submit">${ICON.mail}${u.brief.send}</button>
+      </form>
     </div>
   </section>
 </main>
 <footer class="footer">
   <div class="wrap footer-in">
-    <p><span class="brand-mark" aria-hidden="true">OQ</span> © ${YEAR} ${esc(profile.name)}</p>
+    <p>© ${YEAR} ${esc(profile.name)}</p>
+    <ul class="footer-links" role="list">
+      <li>${a(profile.linkedin, 'LinkedIn')}</li>
+      <li>${a(profile.github, 'GitHub')}</li>
+      <li>${a(`mailto:${profile.email}`, 'Email')}</li>
+    </ul>
     <p class="muted">${u.made}</p>
-    ${a('#main', `${u.top} ↑`, 'to-top')}
   </div>
 </footer>
+<dialog class="palette" aria-label="${u.palette.title}" data-empty="${u.palette.empty}">
+  <input type="search" placeholder="${u.palette.search}" aria-label="${u.palette.search}" autocomplete="off" spellcheck="false">
+  <ul role="listbox">
+    ${[[u.sec.services, `#${id.services}`], [u.sec.work, `#${id.work}`], [u.sec.lab, `#${id.lab}`], [u.sec.career, `#${id.exp}`], [u.sec.press, `#${id.press}`], [u.sec.stack, `#${id.stack}`], [u.sec.contact, `#${id.contact}`]].map(([t, h]) => `<li role="option" data-href="${h}"><span>${u.palette.go}</span>${esc(t)}</li>`).join('')}
+    ${profile.cv.available ? `<li role="option" data-href="${profile.cv[L]}"><span>PDF</span>${u.ctaCv}</li>` : ''}
+    <li role="option" data-act="copy"><span>⌘</span>${u.palette.copy}</li>
+    <li role="option" data-href="mailto:${esc(profile.email)}"><span>@</span>${u.palette.mail}</li>
+    <li role="option" data-href="${esc(profile.linkedin)}"><span>↗</span>LinkedIn</li>
+    <li role="option" data-href="${esc(profile.github)}"><span>↗</span>GitHub</li>
+    <li role="option" data-act="theme"><span>◐</span>${u.palette.theme}</li>
+    <li role="option" data-href="${alt}"><span>${L === 'es' ? 'EN' : 'ES'}</span>${u.palette.lang}</li>
+  </ul>
+  <p class="palette-hint">${u.palette.hint} · Esc</p>
+</dialog>
 </body>
 </html>
 `;
 }
+
+
 
 const out = (rel, html) => {
   const f = join(ROOT, rel);
@@ -508,14 +545,18 @@ const out = (rel, html) => {
 };
 out('index.html', home('es'));
 out('en/index.html', home('en'));
+const [given, ...family] = profile.name.split(' ');
+out('omar-quiles.vcf', ['BEGIN:VCARD', 'VERSION:3.0', `N:${family.join(' ')};${given};;;`, `FN:${profile.name}`,
+  'TITLE:Research Scholar · IUTA (Universidad de Oviedo)', `EMAIL;TYPE=INTERNET:${profile.email}`, `URL:${SITE}/`,
+  `X-SOCIALPROFILE;TYPE=linkedin:${profile.linkedin}`, 'ADR;TYPE=HOME:;;;Oviedo;Asturias;;España', 'END:VCARD', ''].join('\r\n'));
 
 const REV = new Date().toISOString().slice(0, 10);
 const urls = ['/', '/en/'];
 out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${REV}</lastmod>
-    <xhtml:link rel="alternate" hreflang="es" href="${SITE}/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/en/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="${SITE}${u.replace(/^\/en\//, '/')}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${u.startsWith('/en/') ? u : '/en' + u}"/>
   </url>`).join('\n')}
 </urlset>
 `);

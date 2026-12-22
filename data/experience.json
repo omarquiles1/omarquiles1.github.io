@@ -28,7 +28,7 @@
     },
     {
       "id": "runitec",
-      "org": "Runitec Ingenieros",
+      "org": "Runitek Ingenieros",
       "title": {
         "es": "Prácticas en el departamento de ingeniería (oficina técnica de instalaciones)",
         "en": "Engineering intern (building-services engineering office)"
@@ -64,8 +64,8 @@
         "en": "Plant engineering intern"
       },
       "when": {
-        "es": "jul. – sept. 2025",
-        "en": "Jul – Sep 2025"
+        "es": "ago. – sept. 2025",
+        "en": "Aug – Sep 2025"
       },
       "where": {
         "es": "Asturias · en planta",
@@ -75,12 +75,14 @@
         "es": [
           "Isometrías de tuberías y pruebas de presión en planta.",
           "Aprendizaje del proceso siderúrgico y de las instalaciones de la planta y su dinámica de producción.",
-          "Prevención de riesgos laborales (PRL), ejecución de obra nueva y sus planos."
+          "Prevención de riesgos laborales (PRL) en planta.",
+          "Ejecución de obra nueva y elaboración de sus planos."
         ],
         "en": [
           "Piping isometrics and on-site pressure tests.",
           "Learned the steelmaking process, the plant's installations and how production runs.",
-          "Occupational health and safety, execution of new-build works and their drawings."
+          "Occupational health and safety on site.",
+          "Execution of new-build works and preparation of their drawings."
         ]
       }
     }

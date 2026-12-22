@@ -14,7 +14,21 @@
         "es": "Con MapAvilés · Mapa Vivo de Avilés. Equipo: Román Pichurin, Albert Díaz, Camila Andrea Moreno Ortiz y yo. Una experiencia genial.",
         "en": "With MapAvilés · Avilés Live Map. Team: Román Pichurin, Albert Díaz, Camila Andrea Moreno Ortiz and me. A great experience."
       },
-      "href": ""
+      "href": "",
+      "links": [
+        {
+          "label": "La Nueva España",
+          "href": "https://www.lne.es/aviles/aviles-es-innovacion/2026/10/25/proyecto-mapaviles-gana-hackea-aviles-135748892.html"
+        },
+        {
+          "label": "El Comercio",
+          "href": "https://www.elcomercio.es/aviles/innovacion-toma-cara-joven-dar-respuesta-retos-20261025204610-nt.html"
+        },
+        {
+          "label": "APTE",
+          "href": "https://www.apte.org/mapaviles-gana-primera-edicion-hackea-aviles-propuesta-conectar-oferta-cultural-social-comercial"
+        }
+      ]
     },
     {
       "kind": {

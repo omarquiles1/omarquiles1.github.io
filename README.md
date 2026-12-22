@@ -16,7 +16,7 @@ Todo el texto está en `data/*.json`, con los campos `es` y `en` en el mismo arc
 
 | Archivo | Contenido |
 |---|---|
-| `profile.json` | Nombre, titular, sobre mí, enlaces, CV |
+| `profile.json` | Nombre, portada (titular, disponibilidad), prueba social, cifras, servicios, enlaces, CV |
 | `experience.json` | Experiencia y formación |
 | `projects.json` | Investigación, proyectos y "lo que estoy construyendo" |
 | `press.json` | Premios y prensa |
@@ -46,5 +46,5 @@ Playwright usa Microsoft Edge por defecto; se cambia con la variable `PW_CHANNEL
 
 ## Estructura
 
-- `assets/` contiene CSS, JS, fuentes IBM Plex (licencia OFL), imágenes y CV.
+- `assets/` contiene CSS, JS, fuentes IBM Plex (licencia OFL), imágenes y CV. El diseño v3 usa solo IBM Plex Sans y Mono; los archivos de Sora quedan sin uso.
 - `CNAME.disabled` deja preparado `omarquiles.is-a.dev`, sin activar.
