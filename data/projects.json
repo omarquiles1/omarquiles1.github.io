@@ -36,7 +36,8 @@
       "MATLAB",
       "Python",
       "XFOIL"
-    ]
+    ],
+    "year": "2026 –"
   },
   "projects": [
     {
@@ -74,7 +75,8 @@
           },
           "href": "https://mapaviles.com/"
         }
-      ]
+      ],
+      "year": "2026"
     },
     {
       "id": "buck",
@@ -119,7 +121,8 @@
       "thumbAlt": {
         "es": "A la izquierda, el prototipo del convertidor buck montado en el laboratorio; a la derecha, su esquema en PLECS",
         "en": "Left, the assembled buck converter prototype in the lab; right, its schematic in PLECS"
-      }
+      },
+      "year": "2026"
     },
     {
       "id": "multiagente",
@@ -148,7 +151,8 @@
       "thumbAlt": {
         "es": "Ilustración del sistema multiagente de gestión financiera: cuatro análisis (fundamental, técnico, sentimiento y riesgo) que se combinan en una recomendación enviada al móvil",
         "en": "Illustration of the multi-agent financial management system: four analyses (fundamental, technical, sentiment and risk) combined into a recommendation sent to a phone"
-      }
+      },
+      "year": "2026 –"
     }
   ],
   "lab": [

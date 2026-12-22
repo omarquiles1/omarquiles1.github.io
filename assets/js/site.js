@@ -50,6 +50,16 @@
     }));
   }
 
+  // Copiar el correo al portapapeles (el botón solo aparece si hay API de portapapeles)
+  const copy = document.querySelector('.copy-mail');
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    const label = copy.textContent;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(copy.dataset.mail); copy.textContent = copy.dataset.done; setTimeout(() => { copy.textContent = label; }, 1800); } catch { /* sin permiso */ }
+    });
+  }
+
   // Líneas de corriente: se animan después de cargar y solo mientras el hero está a la vista.
   const flow = document.querySelector('.flow');
   if (flow && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -57,7 +67,7 @@
       if (!('IntersectionObserver' in window)) { flow.classList.add('on'); return; }
       new IntersectionObserver(([e]) => flow.classList.toggle('on', e.isIntersecting)).observe(flow.closest('.hero') || flow);
     };
-    const later = () => setTimeout(start, 2500);
+    const later = () => setTimeout(start, 600);
     document.readyState === 'complete' ? later() : addEventListener('load', later, { once: true });
   }
 })();
