@@ -348,7 +348,7 @@ ${topbar(L, base, alt)}
   <section class="hero" aria-labelledby="hero-t">
     <div class="wrap hero-in">
       <div class="hero-text">
-        <p class="status"><span class="dot" aria-hidden="true"></span>${esc(profile.availability[L])}</p>
+        <p class="status">${a(`${base}#${id.contact}`, esc(profile.availability[L]))}</p>
         <p class="kicker hero-kicker">${esc(profile.eyebrow[L])}</p>
         <h1 id="hero-t">${esc(profile.heroTitle[L])}</h1>
         <p class="hero-lead">${esc(profile.heroLead[L])}</p>
